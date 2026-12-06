@@ -16,6 +16,7 @@
 - [[Binance]]
 - [[GMOコイン]]
 - [[Coinbase]]
+- [[Hyperliquid]]
 
 ---
 [[このwikiの書き方]]
