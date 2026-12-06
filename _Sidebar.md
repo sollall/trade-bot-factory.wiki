@@ -19,6 +19,7 @@
 - [[Coinbase]]
 - [[Hyperliquid]]
 - [[bitbank]]
+- [[Uniswap V3]]
 
 ---
 [[このwikiの書き方]]

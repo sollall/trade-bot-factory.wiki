@@ -12,7 +12,7 @@
 | Coinbase | 海外の取引所 | [[Coinbase]] | 2026-12-06 |  |
 | GMO コイン | 国内の取引所 | [[GMOコイン]] | 2026-12-06 |  |
 | bitbank | 国内の取引所 | [[bitbank]] | 2026-12-06 |  |
-| Uniswap V3 (Arbitrum / Base / Optimism) | 現物 DEX (AMM) | 未作成 | | |
+| Uniswap V3 (Arbitrum / Base / Optimism) | 現物 DEX (AMM) | [[Uniswap V3]] | 2026-12-06 |  |
 
 ## 比べるページ
 
