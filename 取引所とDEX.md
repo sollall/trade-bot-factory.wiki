@@ -10,7 +10,7 @@
 | Hyperliquid | 無期限先物 DEX (板) | 未作成 | | |
 | Binance | 海外の取引所 | [[Binance]] | 2026-12-06 | 2026-12-06 |
 | Coinbase | 海外の取引所 | 未作成 | | |
-| GMO コイン | 国内の取引所 | 未作成 | | |
+| GMO コイン | 国内の取引所 | [[GMOコイン]] | 2026-12-06 |  |
 | bitbank | 国内の取引所 | 未作成 | | |
 | Uniswap V3 (Arbitrum / Base / Optimism) | 現物 DEX (AMM) | 未作成 | | |
 
