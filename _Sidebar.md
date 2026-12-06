@@ -13,6 +13,7 @@
 - [[BTC]]
 - [[ETH]]
 - [[LINK]]
+- [[SOL]]
 
 **[[取引所とDEX]]**
 - [[Binance]]
