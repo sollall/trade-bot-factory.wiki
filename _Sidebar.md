@@ -18,6 +18,7 @@
 - [[GMOコイン]]
 - [[Coinbase]]
 - [[Hyperliquid]]
+- [[bitbank]]
 
 ---
 [[このwikiの書き方]]
