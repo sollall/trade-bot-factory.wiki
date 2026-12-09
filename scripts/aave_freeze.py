@@ -192,11 +192,18 @@ def main():
         return None
 
     # aWETH (と waEthWETH・Lido 市場 aWETH) を中心に、相手が ETH 建てにできる約定だけ集める
-    counts = {}
+    counts = {}  # WETH/ETH と組んだ約定の件数
     for _, _, _, s, bt, _, _ in trades:
-        for tok in (s, bt):
-            counts[tok] = counts.get(tok, 0) + 1
-    syms = cached("symbols", lambda: {a: symbol(a) for a, n in counts.items() if n >= 20})
+        if s in (WETH, ETH):
+            counts[bt] = counts.get(bt, 0) + 1
+        if bt in (WETH, ETH):
+            counts[s] = counts.get(s, 0) + 1
+
+    def lookup():
+        addrs = [a for a, n in counts.items() if n >= 20]
+        with ThreadPoolExecutor(4) as ex:
+            return dict(zip(addrs, ex.map(symbol, addrs)))
+    syms = cached("symbols", lookup)
     want = {AWETH: "aEthWETH", WAWETH: "waEthWETH", ALIDOWETH: "aEthLidoWETH"}
     for a, s in syms.items():
         if s.lower() in ("rseth", "weeth", "ezeth", "wsteth", "steth", "pufeth", "rsweth", "aethweeth",
@@ -256,5 +263,58 @@ def main():
                 print(f"{day(d0)} | 最小 {min(vals):.4f} | 最大 {max(vals):.4f} | 終 {vals[-1]:.4f}")
 
 
+RSETH = "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7"
+UNI_SWAP = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+
+
+def uni_rseth(db):
+    """Uniswap v3 の rsETH/WETH 4 プール (手数料 0.01/0.05/0.3/1%) の Swap。token0 = rsETH。"""
+    pools = []
+    for fee in (100, 500, 3000, 10000):
+        d = "0x1698ee82" + RSETH[2:].rjust(64, "0") + WETH[2:].rjust(64, "0") + hex(fee)[2:].rjust(64, "0")
+        pools.append("0x" + rpc("eth_call", [{"to": "0x1F98431c8aD98523631AE4a59f267346ea31F984", "data": d},
+                                             "latest"])[-40:])
+    b0, b1 = db[str(START)], db[str(END)]
+
+    def sgn(x):
+        v = int(x, 16)
+        return v - (1 << 256) if v >= 1 << 255 else v
+
+    def one(a):
+        logs = rpc("eth_getLogs", [{"address": pools, "fromBlock": hex(a), "toBlock": hex(min(a + 4999, b1)),
+                                    "topics": [UNI_SWAP]}])
+        return [[int(lg["blockNumber"], 16), sgn(lg["data"][2:66]), sgn(lg["data"][66:130])] for lg in logs]
+    out = []
+    with ThreadPoolExecutor(3) as ex:
+        for part in ex.map(one, range(b0, b1 + 1, 5000)):
+            out.extend(part)
+    return out
+
+
+def main2():
+    db = cached("day_blocks", day_blocks)
+    sw = cached("uni_rseth_swaps", lambda: uni_rseth(db))
+    b0, b1 = db[str(START)], db[str(END)]
+    base = 1.0685  # 4/10〜4/17 の約定価格 (WETH/rsETH) の水準
+    print("\n## Uniswap v3 rsETH/WETH (日ごと。割引は 1.0685 WETH を基準)")
+    print("日 | 件数 | rsETH 売り | rsETH 買い | 量で重みづけた価格 | 最安 | 割引 | 最大の割引 | 割引≥5% の売り")
+    days = {}
+    for b, a0, a1 in sw:
+        if a0:
+            t = START + (b - b0) / (b1 - b0) * (END - START)
+            days.setdefault(day(t), []).append((a0 / 1e18, -a1 / a0))
+    for d in sorted(days):
+        x = days[d]
+        v = sum(abs(q) for q, _ in x)
+        vw = sum(abs(q) * p for q, p in x) / v
+        mn = min(p for _, p in x)
+        sold = sum(q for q, _ in x if q > 0)
+        bought = -sum(q for q, _ in x if q < 0)
+        s5 = sum(q for q, p in x if q > 0 and 1 - p / base >= 0.05)
+        print(f"{d} | {len(x)} | {sold:,.1f} | {bought:,.1f} | {vw:.4f} | {mn:.4f} | {1 - vw / base:+.1%} | "
+              f"{1 - mn / base:+.1%} | {s5:,.1f}")
+
+
 if __name__ == "__main__":
     main()
+    main2()
