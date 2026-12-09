@@ -26,12 +26,12 @@ def get(url, data=None):
     raise err
 
 
-# Lighter の名前 → HL の名前 (名前が違うもの)。値段が ±3% で合うかは下で確かめる
+# Lighter の名前 → HL の名前 (名前が違うもの)。値段が ±5% で合うかは下で確かめる
 MANUAL = {"US100": ["xyz:XYZ100"], "US500": ["xyz:SP500"], "XAU": ["xyz:GOLD"], "XAG": ["xyz:SILVER"],
           "WTI": ["xyz:CL"], "XCU": ["xyz:COPPER"], "XPT": ["xyz:PLATINUM"], "XPD": ["xyz:PALLADIUM"],
           "EURUSD": ["xyz:EUR"], "GBPUSD": ["xyz:GBP"], "USDJPY": ["xyz:JPY"], "SKHYNIXUSD": ["xyz:SKHX", "io:SKHX"],
           "SAMSUNGUSD": ["xyz:SMSN"], "HYUNDAIUSD": ["xyz:HYUNDAI"], "OPENAI": ["io:OAI"], "ANT": ["xyz:ANT", "io:ANTH", "para:ANTH"],
-          "TENCENT": ["io:TCNT"], "PAXG": ["PAXG"]}
+          "TENCENT": ["io:TCNT"], "PAXG": ["PAXG"], "VARIATIONAL": ["para:VAR"]}
 
 now = int(time.time()); start = now - DAYS * 86400
 lt = [x for x in get(LT + "orderBookDetails")["order_book_details"] if x["status"] == "active"]
@@ -54,7 +54,7 @@ for x in lt:
     cands = MANUAL.get(s, []) + [p + s for p in ("xyz:", "io:", "para:", "flx:", "vntl:", "km:", "cash:")] + ([s] if mult == 1 else [])
     lpx = float(x["mark_price"])
     for h in dict.fromkeys(cands):  # 重複を除く
-        if h in hlpx and lpx > 0 and abs(hlpx[h][0] / lpx - 1) < 0.03:
+        if h in hlpx and lpx > 0 and abs(hlpx[h][0] / lpx - 1) < 0.05:
             pairs.append((s, x["market_id"], mult, x["base_interest_rate"], x["daily_quote_token_volume"], h, hlpx[h][1]))
 
 print(f"組 {len(pairs)}  期間 {DAYS} 日 (終わり {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now))})", flush=True)

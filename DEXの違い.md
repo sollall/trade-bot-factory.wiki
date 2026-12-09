@@ -15,6 +15,7 @@ Web 検索による調査です。【確認】= 検索で確かめた / 【推�
 ## 2. 無期限 DEX ごとの計算式の違い (Lighter)
 
 - 【確認】Lighter: 毎分ランダムな時刻にサンプル、1 時間ごとに精算。倍率は暗号資産 ×1、RWA ×1/2、Pre-IPO ×1/100。上限は銘柄で違う ([Lighter docs](https://docs.lighter.xyz/trading/funding))
+- **→ 実測 (2026-12-10、90 日): 株・商品・Pre-IPO では HL との差が続く** (前半と後半の相関 +0.69)。ただし大半は年率数 %。目立つのは Samsung・CBRS・OpenAI の 3 組で、資金あたり年率 1 割強の見込み (未検証、Lighter 側は薄い)。[[実測結果]] の 11
 - 【確認】標準口座は手数料 0。代わりに成行 300ms / 指値 200ms の遅延 ([fees](https://docs.lighter.xyz/trading/trading-fees))
 - 【確認・二次情報】Aster は 8 時間、edgeX は ±0.05% で切る、Paradex は 2026-06 に毎秒再計算へ ([Bitsgap](https://bitsgap.com/blog/same-position-four-different-bills-how-funding-rates-differ-across-perp-dexs-in-2026))
 - **個人に取れるか:** 相性は良い。秒単位なら 300ms は問題にならず、片脚の手数料がゼロ
