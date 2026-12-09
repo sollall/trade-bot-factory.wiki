@@ -35,6 +35,7 @@ Web 検索による調査です。【確認】= 検索で確かめた / 【推�
 - 【確認】Polymarket の成行手数料は `rate × p × (1−p)`、指値は 0。BTC の 5 分/15 分市場は遅延裁定を抑えるために手数料が入った ([docs](https://docs.polymarket.com/programs/fee-and-rebate-changes-november-2026.md))
 - 【確認】HL の HIP-4 (0/1 で決済) は 2026-05-02 稼働 ([Galaxy](https://www.galaxy.com/insights/research/hyperliquid-hip-4-prediction-markets-polymarket-kalshi-analysis))
 - 【確認】同じ事象の HIP-4 と Polymarket の価格を比べた資料は見つからなかった。未開拓かもしれない【推測】
+- **→ 実測 (2026-12-10、NBA 27 試合の試合前): 差は中央値 0.5 セントで手数料以下。無い。** 日本は Polymarket の地域制限一覧で「Close-Only on Frontend」の組 (HL の規約は未確認)。[[実測結果]] の 18
 - **前提:** 自分の居住地で正規に使えること。使えないなら対象外
 - **危険:** 決済ルールの違い、資金が寝る、薄い
 
