@@ -12,7 +12,7 @@ REG = {"v1.1": "0x7b3EC232b08BD7b4b3305BE0C044D907B2DF960B", "v1.2": "0x02777053
        "v2.1": "0x6593c7De001fC8542bB1703532EE1E5aA0D458fD"}
 PERFORMED_21 = "0xad8cc9579b21dfe2c2f6ea35ba15b656e46b4f5b0cb424f52739b8ce5cac9c5b"  # v2.1 UpkeepPerformed
 HEART = "0x5824850d8a6e46a473445a5af214c7ebd46c5ecb"  # Olympus Kernel の activePolicies から (Sourcify 名 OlympusHeart)
-REWARD_ISSUED = "0xf9b6ec770c96c3a6f9225bf3a8463a8ad03e884448af07b4ecc2d1bb9e3dbfb8"
+REWARD_ISSUED = "0xf9b6ec770c96c3a6f9225bf3a8463a8ad03e884448af07b4ecd4d19d628946ee"
 SEL = {"maxReward": "66a78e6c", "auctionDuration": "0cbf54c8", "frequency": "ead50da3", "currentReward": "07621eca"}
 CHUNK, MONTH = 50000, 216000  # 1 か月 ≈ 21.6 万ブロック (12 秒)
 
