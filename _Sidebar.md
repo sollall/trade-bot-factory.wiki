@@ -18,6 +18,10 @@
 - [[AVAX]]
 - [[USDT]]
 - [[USDC]]
+- [[HYPE]]
+- [[PAXG]]
+- [[XRP]]
+- [[DOGE]]
 
 **[[取引所とDEX]]**
 - [[Binance]]
