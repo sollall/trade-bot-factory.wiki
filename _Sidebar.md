@@ -35,6 +35,7 @@
 - [[Lighter]]
 - [[bitFlyer]]
 - [[手数料の比較]]
+- [[fundingの比較]]
 
 ---
 [[このwikiの書き方]]
