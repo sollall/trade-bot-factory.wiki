@@ -59,7 +59,7 @@
 - **Hyperliquid の残高は USDC。** USDC がドルから外れると、建玉の損益が 0 でも口座の価値 (ドル換算) が動く。ペッグ外れの監視は、BTC の値動きとは別に要る。
 - **週末に弱い。** 1:1 の償還は銀行が動く時間だけ。銀行の問題が週末に起きると、市場の値だけが先に動く。
 - **USDT 建ての場との間で資金を動かすときは、換える費用がかかる。** Binance 現物の USDCUSDT にどの料率がかかるか (通常の 0.1% か、USDC 建ての別表か、キャンペーンか) は **未確認**。Coinbase Exchange のステーブルペアは maker 0% / taker 0.0045% と検索結果の抜粋にある (原文は **未確認**)。[[手数料の比較]]
-- **日本からの扱い:** 国内では、電子決済手段等取引業者の登録を受けた業者だけが扱える。SBI VC トレードが国内初の登録 (第 00001 号) を受け、2025-03-26 から一般の利用者向けに USDC を扱っていると報じられている。[Impress Watch](https://www.watch.impress.co.jp/docs/news/2094568.html) GMO コインと bitbank の公開 API の銘柄一覧 (2026-12-09 取得) に USDC は無い。国内で USDC を海外の場に送ることの可否・条件は **未確認**。
+- **日本からの扱い:** 国内では、電子決済手段等取引業者の登録を受けた業者だけが扱える。SBI VC トレードが USDC を扱っている (2026-03-19 に USDC のレンディングを始めたと報道: [Impress Watch](https://www.watch.impress.co.jp/docs/news/2094568.html))。登録番号と取り扱い開始日は **未確認**。 GMO コインと bitbank の公開 API の銘柄一覧 (2026-12-09 取得) に USDC は無い。国内で USDC を海外の場に送ることの可否・条件は **未確認**。
 - **EU:** Circle は MiCA に対応した発行体として扱われ、Binance などが EEA の利用者向けに USDT を外したあとも USDC は残っている (報道による)。[Cointelegraph](https://cointelegraph.com/news/binance-delist-non-mica-stablecoins-eea-march-31)
 
 ## 出典

@@ -13,9 +13,9 @@
 | GMO コイン | 国内の取引所 | [[GMOコイン]] | 2026-12-06 |  |
 | bitbank | 国内の取引所 | [[bitbank]] | 2026-12-06 |  |
 | Uniswap V3 (Arbitrum / Base / Optimism) | 現物 DEX (AMM) | [[Uniswap V3]] | 2026-12-06 |  |
-| OKX | 海外の取引所 | [[OKX]] | 2026-12-10 |  |
+| OKX | 海外の取引所 | [[OKX]] | 2026-12-10 | 2026-12-10 |
 | Bybit | 海外の取引所 | [[Bybit]] | 2026-12-10 |  |
-| Lighter | 無期限先物 DEX (板、zk ロールアップ) | [[Lighter]] | 2026-12-10 |  |
+| Lighter | 無期限先物 DEX (板、zk ロールアップ) | [[Lighter]] | 2026-12-10 | 2026-12-10 |
 | bitFlyer | 国内の取引所 (現物・CFD) | [[bitFlyer]] | 2026-12-10 |  |
 
 ## 比べるページ

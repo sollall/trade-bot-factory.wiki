@@ -6,7 +6,7 @@
 
 - Tether 社が出す、1 USDT = 1 米ドルを目指すステーブルコイン。流通は約 1,720 億ドルで一番大きい。Binance の現物・先物の建値 (BTCUSDT など) はこれ。
 - 1:1 で直接ドルに換えられるのは、Tether の審査を通った口座だけで、最低 10 万ドル、手数料は「1,000 ドルか 0.1% の大きいほう」。個人は取引所で売るしかない。
-- **過去に 2 回大きく外れた。** 2018-10-15 に Kraken で 0.85 ドル (報道)、2022-05-12 に Coinbase で 0.941 ドル (1 時間足の安値、実測)。
+- **過去に 2 回大きく外れた。** 2018-10-15 に Kraken で 0.92 ドル前後 (報道)、2022-05-12 に Coinbase で 0.941 ドル (1 時間足の安値、実測)。
 - **いまも USDC より少し安い。** Coinbase USDT-USD の直近 90 日の日足終値は 0.99764〜0.99987 (実測)。取得時の 24 時間の安値は 0.991。
 - 日本の登録業者では買えない (2026 年時点の報道)。EU では Binance などが 2025-03-31 に EEA の利用者向けの現物ペアを外した。
 
@@ -27,7 +27,7 @@
 
 | 時期 | きっかけ | 深さ | 戻り | 出典 |
 |---|---|---|---|---|
-| 2018-10-15 | 準備金と銀行への不安。Binance などが一時 USDT の取引を止めたと報じられた | Kraken の USDT/USD で 0.85 ドル (報道。Poloniex で 0.80 という報道もある) | 同じ日のうちに Kraken で 0.9977 まで戻ったと報道 | [The Block](https://www.theblock.co/news/markets/2018-10-15-is-a-tether-bank-run-underway-1759)、[Bitcoin Magazine](https://bitcoinmagazine.com/business/tethers-peg-slips-bitcoin-price-distorted-across-market) |
+| 2018-10-15 | 準備金と銀行への不安。Bitfinex が法定通貨の入金を止めた | Kraken で 0.92〜0.925 ドル、Bittrex で 0.90〜0.907 ドル (報道) | 戻るまでの時間は **未確認** | [The Block](https://www.theblock.co/news/markets/2018-10-15-is-a-tether-bank-run-underway-1759)、[Bitcoin Magazine](https://bitcoinmagazine.com/business/tethers-peg-slips-bitcoin-price-distorted-across-market) |
 | 2022-05-11〜13 | UST (Terra) の崩壊の直後 | Coinbase USDT-USD の 1 時間足で安値 **0.941** (2022-05-12 07:00 UTC の足)。日足の終値は 05-11 が 0.996、05-12 が 0.998 (実測) | 05-13 の安値 0.996、05-15 以降は 0.998 以上 (実測) | Coinbase 公開 API (下の「出典」) |
 | 2026-12 (取得時) | 不明 (調べていない) | Coinbase USDT-USD の 24 時間の安値 0.991、終値は 0.99975 (2026-12-09 21:11 UTC、実測) | — | 同上 |
 
