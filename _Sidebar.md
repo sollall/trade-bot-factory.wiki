@@ -15,6 +15,9 @@
 - [[ETH]]
 - [[LINK]]
 - [[SOL]]
+- [[AVAX]]
+- [[USDT]]
+- [[USDC]]
 
 **[[取引所とDEX]]**
 - [[Binance]]
@@ -23,6 +26,7 @@
 - [[Hyperliquid]]
 - [[bitbank]]
 - [[Uniswap V3]]
+- [[手数料の比較]]
 
 ---
 [[このwikiの書き方]]
