@@ -26,6 +26,10 @@
 - [[Hyperliquid]]
 - [[bitbank]]
 - [[Uniswap V3]]
+- [[OKX]]
+- [[Bybit]]
+- [[Lighter]]
+- [[bitFlyer]]
 - [[手数料の比較]]
 
 ---

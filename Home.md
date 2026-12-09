@@ -25,7 +25,7 @@
 
 - **[[エッジ調査]]** — [[実測結果]] / [[チェーンの違い]] / [[DEXの違い]] / [[通貨の違い]] / [[国の違い]] / [[プロトコル固有の取りこぼし]] / [[bot試作ログ]] / [[次に調べること]]
 - **[[通貨]]** — [[BTC]] / [[ETH]] / [[LINK]] / [[SOL]] / [[AVAX]] / [[USDT]] / [[USDC]]
-- **[[取引所とDEX]]** — [[Binance]] / [[GMOコイン]] / [[Coinbase]] / [[Hyperliquid]] / [[bitbank]] / [[Uniswap V3]] (ほかは未作成)
+- **[[取引所とDEX]]** — [[Binance]] / [[GMOコイン]] / [[Coinbase]] / [[Hyperliquid]] / [[bitbank]] / [[Uniswap V3]] / [[OKX]] / [[Bybit]] / [[Lighter]] / [[bitFlyer]]
 - **比べるページ** (手数料・funding・レート制限などを横に並べる) — [[手数料の比較]] (取引所とDEX)
 
 ## ここに無いもの
