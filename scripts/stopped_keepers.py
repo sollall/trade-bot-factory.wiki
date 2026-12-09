@@ -4,7 +4,7 @@
 2. 呼び出し先の名前は Sourcify の公開 API (検証済みソースがあるものだけ)
 3. 報酬付きで誰でも呼べる関数の代表として Olympus の Heart.beat() (OHM の報酬が時間とともに増える競売式) の直近 30 日
 使い方: python3 -I stopped_keepers.py   価格は CoinGecko の公開 API。"""
-import json, time, datetime, urllib.request, collections, statistics as st
+import sys, json, time, datetime, urllib.request, collections, statistics as st
 
 RPC = "https://mainnet.gateway.tenderly.co"   # 古いブロックの getLogs が通る公開ゲートウェイ (1 回 5 万ブロックまで)
 UA = {"content-type": "application/json", "user-agent": "research"}
@@ -57,22 +57,23 @@ def price(ids):
 def main():
     head = int(rpc("eth_blockNumber", []), 16)
     print("head", head, ts(head), "UTC")
-    for k, a in REG.items():
-        b = last_log(a, head)
-        print("Chainlink registry %s %s 最後のログ: %s" % (k, a, (b, ts(b)) if b else "1 年以内に無し"))
-    # v2.1: 直近 5 か月の UpkeepPerformed
-    P = logs(REG["v2.1"], head - 5 * MONTH, head, PERFORMED_21)
-    stop = int(P[-1]["blockNumber"], 16)
-    print("v2.1 最後の UpkeepPerformed", stop, ts(stop), "UTC; 5 か月の件数", len(P))
-    fin = collections.Counter(l["topics"][1] for l in P if int(l["blockNumber"], 16) > stop - MONTH)
-    print("最後の 30 日に動いた upkeep", len(fin))
-    print("回数 | target | 名前 | 残高 LINK | 取り消し済み | target のログ (停止前 30 日 → 直近 30 日)")
-    for uid, n in fin.most_common(25):
-        r = rpc("eth_call", [{"to": REG["v2.1"], "data": "0xc7c3a19a" + uid[2:]}, "latest"])  # getUpkeep(uint256)
-        w = [r[2 + 64 * i: 66 + 64 * i] for i in range(8)]
-        tgt, bal, maxv = "0x" + w[1][24:], int(w[4], 16) / 1e18, int(w[6], 16)
-        pre, now = len(logs(tgt, stop - MONTH, stop)), len(logs(tgt, head - MONTH, head))
-        print(n, tgt, name(tgt), "%.1f" % bal, "yes" if maxv != 2**32 - 1 else "no", pre, "->", now)
+    if "heart" not in sys.argv:  # "heart" を付けると Olympus Heart だけ
+        for k, a in REG.items():
+            b = last_log(a, head)
+            print("Chainlink registry %s %s 最後のログ: %s" % (k, a, (b, ts(b)) if b else "1 年以内に無し"))
+        # v2.1: 直近 5 か月の UpkeepPerformed
+        P = logs(REG["v2.1"], head - 5 * MONTH, head, PERFORMED_21)
+        stop = int(P[-1]["blockNumber"], 16)
+        print("v2.1 最後の UpkeepPerformed", stop, ts(stop), "UTC; 5 か月の件数", len(P))
+        fin = collections.Counter(l["topics"][1] for l in P if int(l["blockNumber"], 16) > stop - MONTH)
+        print("最後の 30 日に動いた upkeep", len(fin))
+        print("回数 | target | 名前 | 残高 LINK | 取り消し済み | target のログ (停止前 30 日 → 直近 30 日)")
+        for uid, n in fin.most_common(25):
+            r = rpc("eth_call", [{"to": REG["v2.1"], "data": "0xc7c3a19a" + uid[2:]}, "latest"])  # getUpkeep(uint256)
+            w = [r[2 + 64 * i: 66 + 64 * i] for i in range(8)]
+            tgt, bal, maxv = "0x" + w[1][24:], int(w[4], 16) / 1e18, int(w[6], 16)
+            pre, now = len(logs(tgt, stop - MONTH, stop)), len(logs(tgt, head - MONTH, head))
+            print(n, tgt, name(tgt), "%.1f" % bal, "yes" if maxv != 2**32 - 1 else "no", pre, "->", now)
     # Olympus Heart
     c = lambda s: int(rpc("eth_call", [{"to": HEART, "data": "0x" + SEL[s]}, "latest"]), 16)
     mx, dur, fq, cur = c("maxReward"), c("auctionDuration"), c("frequency"), c("currentReward")
@@ -82,7 +83,7 @@ def main():
     print("価格 OHM %.2f ETH %.2f USD (CoinGecko, 取得時点)" % (ohm, eth))
     rows, who = [], collections.Counter()
     for l in R:
-        caller = "0x" + l["topics"][1][26:]; amt = int(l["data"][2:66], 16) / 1e9
+        caller = "0x" + l["data"][26:66]; amt = int(l["data"][66:130], 16) / 1e9  # どちらも indexed でない
         rc = rpc("eth_getTransactionReceipt", [l["transactionHash"]])
         gas = int(rc["gasUsed"], 16) * int(rc["effectiveGasPrice"], 16) / 1e18 * eth
         rows.append((amt * ohm, gas)); who[(rc["from"], caller)] += amt * ohm
