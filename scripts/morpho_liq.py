@@ -5,7 +5,7 @@
   上限 = collateral * oracle.price() / 1e36 * lltv / 1e18
 を比べ、借入 > 上限 が続いている最初のブロックを「清算可能になったブロック」とする (段階的に遡ってから二分探索)。
 未計上の利息 (lastUpdate 以降) は入れないので、遅れはやや短めに出る。途中で健全に戻った場合は最後の連続区間の頭を取る。
-使い方: python3 -I morpho_liq.py [1件あたりの標本数/市場規模/チェーン=25] [日数=30]"""
+使い方: python3 -I morpho_liq.py [標本数/市場規模/チェーン=25] [日数=30] [chainId,... 既定は 1,8453,999]"""
 import json, sys, time, random, urllib.request, statistics as st
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +14,8 @@ API = "https://blue-api.morpho.org/graphql"
 CHAINS = {  # chainId: (名前, Morpho Blue, RPC 群, ネイティブ通貨)
     1: ("Ethereum", "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb", ["https://rpc.mevblocker.io", "https://mainnet.gateway.tenderly.co", "https://eth-mainnet.public.blastapi.io"], "ETH"),
     8453: ("Base", "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb", ["https://base-rpc.publicnode.com", "https://mainnet.base.org"], "ETH"),
-    999: ("HyperEVM", "0x68e37dE8d93d3496ae143F2E900490f6280C57cD", ["https://rpc.hyperliquid.xyz/evm", "https://rpc.hypurrscan.io", "https://hyperliquid-json-rpc.stakely.io"], "HYPE"),
+    # HyperEVM: rpc.hyperliquid.xyz と stakely は eth_call の過去ブロック指定を無視して最新の状態を返す (2026-12-10 確認)。drpc は効く
+    999: ("HyperEVM", "0x68e37dE8d93d3496ae143F2E900490f6280C57cD", ["https://hyperliquid.drpc.org"], "HYPE"),
 }
 SEL_POS, SEL_MKT, SEL_PRICE = "0x93c52062", "0x5c60e39a", "0xa035b1fe"  # position(bytes32,address) market(bytes32) price()
 
@@ -43,10 +44,15 @@ def gql(q):
     raise RuntimeError(str(err)[:300])
 
 def fetch_liqs(chain, since):
-    out, skip = [], 0
+    out, skip, until, seen = [], 0, 2**31 - 1, set()
     while True:
-        d = gql('{ marketTransactions(first: 1000, skip: %d, orderBy: Timestamp, orderDirection: Desc, where:{chainId_in:[%d], type_in:[Liquidation], timestamp_gte: %d}) { items { blockNumber timestamp txHash logIndex user{address} market{ marketId lltv oracle{address} loanAsset{symbol decimals price{usd}} collateralAsset{symbol decimals price{usd}} state{supplyAssetsUsd} } data { ... on MarketTransactionLiquidationData { liquidator repaidAssets seizedAssets badDebtAssets } } } } }' % (skip, chain, since))
-        it = d["marketTransactions"]["items"]; out += it; skip += len(it)
+        if skip >= 9000:  # API は skip <= 10000 まで。時刻で区切り直す
+            until = min(l["timestamp"] for l in out); skip = 0
+        d = gql('{ marketTransactions(first: 1000, skip: %d, orderBy: Timestamp, orderDirection: Desc, where:{chainId_in:[%d], type_in:[Liquidation], timestamp_gte: %d, timestamp_lte: %d}) { items { blockNumber timestamp txHash logIndex user{address} market{ marketId lltv oracle{address} loanAsset{symbol decimals price{usd}} collateralAsset{symbol decimals price{usd}} state{supplyAssetsUsd} } data { ... on MarketTransactionLiquidationData { liquidator repaidAssets seizedAssets badDebtAssets } } } } }' % (skip, chain, since, until))
+        it = d["marketTransactions"]["items"]; skip += len(it)
+        for l in it:
+            k = (l["txHash"], l["logIndex"])
+            if k not in seen: seen.add(k); out.append(l)
         if not it: return out  # 1 ページの件数は 1000 未満のことがあるので、空になるまで読む
 
 def words(h): h = h[2:]; return [int(h[i:i + 64], 16) for i in range(0, len(h), 64)]
@@ -98,7 +104,9 @@ def main():
     native = {"ETH": eth, "HYPE": hype}
     print(f"取得 {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now))} / 直近 {days} 日 / ETH=${eth:.0f} HYPE=${hype:.2f}")
     random.seed(1)
+    only = [int(c) for c in sys.argv[3].split(",")] if len(sys.argv) > 3 else list(CHAINS)
     for chain, (name, morpho, _, nat) in CHAINS.items():
+        if chain not in only: continue
         L = fetch_liqs(chain, since)
         for l in L:
             m = l["market"]; d = l["data"]
@@ -128,13 +136,14 @@ def main():
             samp += random.sample(S, min(per, len(S)))
         prev = defaultdict(list)  # 同じ借り手・同じ市場の清算ブロック (分割清算の 2 件目以降を見分ける)
         for l in L: prev[(l["market"]["marketId"], l["user"]["address"].lower())].append(l["blockNumber"])
+        ntx = Counter(l["txHash"] for l in L)  # 1 tx で複数件を清算したら、ガスを件数で割る
         bt = {1: 12, 8453: 2, 999: 1}[chain]; maxback = int(3 * 86400 / bt)  # 3 日より前は打ち切り
         def work(l):
             try:
                 dl, start = delay(chain, l, maxback)
                 rc = rpc(chain, "eth_getTransactionReceipt", [l["txHash"]])
                 gas = int(rc["gasUsed"], 16) * int(rc.get("effectiveGasPrice", "0x0"), 16) + int(rc.get("l1Fee", "0x0") or "0x0", 16)
-                l["gas_usd"] = gas / 1e18 * native[nat]; l["to"] = (rc.get("to") or "").lower()
+                l["gas_usd"] = gas / 1e18 * native[nat] / ntx[l["txHash"]]; l["to"] = (rc.get("to") or "").lower()
                 l["delay_blocks"] = dl
                 l["cont"] = start is not None and any(start <= b < l["blockNumber"] for b in prev[(l["market"]["marketId"], l["user"]["address"].lower())])
                 l["delay_s"] = None if dl is None else (0 if dl == 0 else l["timestamp"] - ts(chain, start))
