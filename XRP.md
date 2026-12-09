@@ -5,14 +5,14 @@
 ## ひとことで
 
 - XRP Ledger というチェーンの通貨。売買は多く、Binance の先物だけで 1 日約 7 億 USDT (取得時の 24 時間)。ほかの通貨との順位は未確認。
-- 値動きは BTC にかなり強く連動する (日足の相関 0.85〜0.87、ベータ 1 前後)。BTC より荒い。直近 1 年で高値から約 7 割下げた (2.42 → 0.79 USDT)。
+- 値動きは BTC にかなり強く連動する (日足の相関 0.85〜0.87、ベータ 1 前後)。BTC より荒い。直近 1 年で日中の高値 2.42 から直近の終値 0.79 USDT まで約 -67%。
 - Hyperliquid の perp の funding は、直近 30 日は売り持ちが払う時間が半分近くあり、平均はほぼ 0。
 
 ## 何のための通貨か
 
 - XRP Ledger は「事業向けに作られた分散型の公開ブロックチェーン」と公式サイトは説明している。用途として送金とトークン化を挙げる。[xrpl.org: About](https://xrpl.org/about/)
 - XRP はこのチェーンの通貨。[xrpl.org: What is XRP](https://xrpl.org/docs/introduction/what-is-xrp)
-- 採掘はしない。バリデーターが合意をとる方式で、3〜5 秒ごとに取引の順番と結果を確定させる。[xrpl.org: What is XRP](https://xrpl.org/docs/introduction/what-is-xrp)
+- 採掘はしない。バリデーターが合意をとる方式で、3〜5 秒ごとに取引の順番と結果を確定させる。[xrpl.org: About](https://xrpl.org/about/)
 - 作られたときに 1,000 億 XRP があり、2012 年に 800 億が Ripple 社に渡された。2017 年に 550 億をエスクロー (時間で解ける預け) に入れた。[xrpl.org: What is XRP](https://xrpl.org/docs/introduction/what-is-xrp) 今の流通量・エスクローの残りは未確認。
 - 最小単位 (drop) や、口座を作るのに要る最低残高 (reserve) は、このページでは一次情報で確かめていない (未確認)。
 
@@ -97,4 +97,4 @@ Binance 現物 XRPUSDT の日足終値 (UTC 0 時区切り、2025-12-08〜2026-1
 
 ## 検証
 
-未検証 (書いた担当のみ)。
+2026-12-10 (別の担当が数字・日付・記述を出典と公開 API で照合。指摘のあった点は直した)

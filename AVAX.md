@@ -79,7 +79,7 @@ Hyperliquid の AVAX perp の傾向 (実測。`fundingHistory`、2026-09-10 22:0
 
 - https://build.avax.network/docs/quick-start/avax-token
 - https://build.avax.network/docs/primary-network/validate/how-to-stake
-- https://support.avax.network/en/articles/6912428-tokenomics-faq (上限 7.2 億、最初の 3.6 億、burn。検索結果の抜粋で確認し、ページ本文は直接読んでいない)
+- https://support.avax.network/en/articles/6912428-tokenomics-faq (上限 7.2 億、最初の 3.6 億、burn。2026-12-10 の検証で本文を確認)
 - https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding
 
 実測に使った公開 API (読み取りだけ、認証なし、2026-12-09 21:11〜21:20 UTC):
@@ -92,4 +92,4 @@ Hyperliquid の AVAX perp の傾向 (実測。`fundingHistory`、2026-09-10 22:0
 
 ## 検証
 
-未検証。
+2026-12-10 (別の担当が数字・日付・記述を出典と公開 API で照合。指摘のあった点は直した)

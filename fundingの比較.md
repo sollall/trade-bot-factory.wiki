@@ -44,14 +44,14 @@
 
 | 場 | 間隔 (2026-12-10 の API) | 計算の形 | 上限 (1 回あたり、API の実値) | 出典 |
 |---|---|---|---|---|
-| Binance USDⓈ-M | 6 銘柄のうち 5 つは 8 時間、HYPE は 4 時間。全体では銘柄ごとに 1・4・8 時間 | `[平均プレミアム + clamp(金利 − プレミアム, ±0.05%)] / (8 / N)`、金利 1 日 0.03% | BTC・ETH ±0.3%、SOL・XRP ±0.375%、DOGE ±0.487%、HYPE ±2% | [公式 FAQ](https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031)、`/fapi/v1/fundingInfo` |
+| Binance USDⓈ-M | 6 銘柄のうち 5 つは 8 時間、HYPE は 4 時間。全体では銘柄ごとに 1・4・8 時間 | `[平均プレミアム + clamp(金利 − プレミアム, ±0.05%)] / (8 / N)`、金利 1 日 0.03% | BTC・ETH ±0.3%、SOL・XRP ±0.375%、DOGE ±0.4875%、HYPE ±2% | [公式 FAQ](https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031)、`/fapi/v1/fundingInfo` |
 | Bybit | 6 銘柄とも 8 時間。全体では 8 時間が約半分、4 時間が約 4 割 | `clamp[平均プレミアム + clamp(金利 − 平均プレミアム, ±0.05%), 上限, 下限]`、金利 1 日 0.03% | BTC・ETH ±0.333%、SOL・XRP ±0.5%、DOGE ±0.58%、HYPE ±0.63% | [公式の説明](https://www.bybit.com/en/help-center/article/Introduction-to-Funding-Rate)、`instruments-info` の `upperFundingRate` |
 | OKX | 6 銘柄とも 8 時間。上限・下限に届くと 4 → 2 → 1 時間に縮む | `clamp[(平均プレミアム + clamp(金利 − 平均プレミアム, ±0.05%)) / (8 / N), 上限, 下限]`、金利 0.01% | BTC ±0.375%、ETH・SOL・XRP・DOGE ±0.75%、HYPE ±1% | [公式ヘルプ](https://www.okx.com/help/iv-introduction-to-perpetual-swap-funding-fee)、`/api/v5/public/funding-rate` |
 | Hyperliquid | 全銘柄 1 時間 | 8 時間あたりの率 `平均プレミアム + clamp(金利 − プレミアム, ±0.05%)` の 1/8 を毎時。金利 8 時間 0.01% | 全銘柄 1 時間 0.5% | [公式 Funding](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding) |
 | Lighter | 全銘柄 1 時間 | プレミアム × 倍率 (暗号資産は ×1) を金利のほうへ ±0.05% 寄せ、±BigClamp で切り、8 で割る。金利 8 時間 0.01% | 6 銘柄とも BigClamp 4% / 8 時間 = **0.5% / 時** (`funding_clamp_big`) | [公式 Funding](https://docs.lighter.xyz/trading/funding)、`orderBookDetails` |
 
 - 5 か所とも「金利 8 時間 0.01% + プレミアム」の同じ形。違いは間隔と上限と、プレミアムの取り方 (板のどの値段を使うか、毎分か毎分ランダムか)。
-- 実際の 90 日の 1 回あたりの最大は、取引所 3 つがどれも +0.0100% (= 金利ぶんで頭打ち)、HL は HYPE の +0.0217%/時。**上限に届いた回は 5 か所とも無かった。**
+- 実際の 90 日の 1 回あたりの最大は、取引所 3 つはどれも +0.0100%/回 (= 金利ぶんで頭打ち。ただし 4 時間ごとの Binance の HYPE は +0.0050%/回)、HL は HYPE の +0.0217%/時。**上限に届いた回は 5 か所とも無かった。**
 - 取引所 3 つは 8 時間の率が +0.0100% ちょうどで止まる回が多い (平常時は金利ぶんに張り付く)。HL・Lighter は 1 時間の率で、金利ぶんは 0.00125% (Lighter の API の丸めでは 0.0012%)。
 
 ## 取引所どうしの差 (年率、行 − 列)
@@ -106,4 +106,4 @@
 
 ## 検証
 
-- まだ (書いた本人以外の確認は無い)
+2026-12-10 (別の担当が数字・日付・記述を出典と公開 API で照合。指摘のあった点は直した)
