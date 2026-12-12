@@ -12,7 +12,7 @@
 
 - 発行者は Paxos Trust Company, N.A.。1 枚が London Good Delivery 規格の金 1 トロイオンスを表し、金そのものは同社が保管する。[Paxos: PAX Gold](https://www.paxos.com/pax-gold)
 - Paxos は米国の通貨監督庁 (OCC) の監督下にあると自社のページで説明している。保管料はかからない。小数 18 桁まで分けられる。[Paxos: PAX Gold](https://www.paxos.com/pax-gold)
-- 「完全に引き換えられる (Fully redeemable)」とある。**2026-12-12 追記:** 金の現物への引き換えは 430 PAXG 以上 (延べ棒 1 本ぶん)、受け渡しは英国の保管庫のみ。ドルへの換金は 0.125〜0.5% で、2026-09-01 から直近 30 日の引き換え量に応じた段階制 ([Paxos: PAX Gold fees](https://support.paxos.com/articles/2899561282-pax-gold-fees)、[Paxos: PAXG overview](https://support.paxos.com/articles/5590384005-pax-gold-paxg-overview)。検索結果の要約での確認で、本文は通して読めていない)。XAUT との比較は [[XAUT]]、ほかの金トークンとは [[トークン化商品の比較]]。どのチェーンで出ているかは未確認のまま。
+- 「完全に引き換えられる (Fully redeemable)」とある。**2026-12-12 追記:** 金の現物への引き換えは 430 PAXG 以上 (延べ棒 1 本ぶん)、受け渡しは英国の保管庫のみ。ドルへの換金は 0.125〜0.5% で、2026-09-01 から直近 30 日の引き換え量に応じた段階制 ([Paxos: PAX Gold fees](https://support.paxos.com/articles/2899561282-pax-gold-fees)、[Paxos: PAXG overview](https://support.paxos.com/articles/5590384005-pax-gold-paxg-overview)。検索結果の要約での確認で、本文は通して読めていない)。XAUT との比較は [[XAUT]]、ほかの金トークンとは [[トークン化商品の比較]]。出ているチェーンは paxg.com で Ethereum・Solana・Base (同じサイトの別の節は Ethereum と Solana だけ。2026-12-12 確認)。
 - 金の値段そのものではなく、トークンの値段。取引所での値段が金のスポット価格とどれだけずれるかは、このページでは測っていない (未確認)。
 
 ## 流動性と主な取引の場 (実測)

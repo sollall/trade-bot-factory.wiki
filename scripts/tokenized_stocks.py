@@ -5,7 +5,8 @@
 - size    : いまの 24 時間出来高と建玉 (Hyperliquid HIP-3 の各 dex、Lighter、Binance・Bybit・OKX の株 perp と
             Binance の Pre-IPO perp、Kraken の xStocks、Binance の bStocks の一部)
 - dev     : 本物の株価 (Yahoo Finance の 15 分足、時間外を含む) と、各場の 1 時間足を比べる。
-            平日 (通常取引の時間) のずれと、週末 (金曜 20:00 ET → 日曜 20:00 ET) の動き。直近 約 60 日。
+            平日 (通常取引の時間) のずれと、週末 (金曜 20:00 ET → 日曜 20:00 ET) の動き。本物は直近 60 営業日、
+            各場の足は取れる本数で長さが違う (Binance・Bybit 約 83 日、OKX 約 66 日、HL・Lighter・Gate 60 日、Kraken 30 日)。
 - funding : NVDA・TSLA の perp の資金調達率、直近 30 日の年率 (Binance・Bybit・OKX・Hyperliquid xyz・Lighter)
 
 決めごと
@@ -292,14 +293,15 @@ def dev():
         for s in TICKERS:
             try:
                 c = fn(s)
-            except Exception as e:  # noqa: BLE001  (その場に銘柄が無い、など)
+            except Exception as e:  # noqa: BLE001  (その場に銘柄が無い、取得の失敗、など)
+                print(f"  ({vname}: {s} は取れなかったので抜く: {str(e)[:80]})")
                 continue
             c = {t: x for t, x in c.items() if x[3] > 0}
             if len(c) < 100:
                 continue
             got.append(s)
             rb = real[s]
-            # 平日: 通常取引の時間 (10:00〜15:00 ET の正時)、時間外 (5:00〜9:00、17:00〜19:00 ET の正時)
+            # 平日: 通常取引の時間 (10:00〜15:00 ET の正時)、時間外 (それ以外で本物の足がある正時 = 4:00〜9:00、16:00〜19:00 ET)
             reg, ext = [], []
             for t, x in c.items():
                 if t not in rb:
