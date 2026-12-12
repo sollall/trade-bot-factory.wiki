@@ -18,26 +18,27 @@
 
 | 時期 | 出来事 | 出どころ |
 |---|---|---|
-| 2025 年の初め〜 | 買い戻しを開始。最初の半年は週に最大 100 万ドル。委員会が判断して市場で買う形 | 二次情報 ([Crypto Briefing](https://cryptobriefing.com/aave-token-burn-aavenomics-3/)) |
-| 2026-03-04 | 年の予算を約 5,000 万ドルから約 3,000 万ドルに減らす提案。理由は貸し出しの収益が頂点から約 25% 減ったこと (2026-01 の収益は 795 万ドル、1 年前は 1,350 万ドル)。この時点の累計は **20.5 万 AAVE 超 (発行量の 1.28%)** | [TokenLogic の提案](https://governance.aave.com/t/arfc-buyback-program-budget-adjustment/24229) (投票の結果はこのページからは読めず、未確認) |
-| 2026-04-19 | **買い戻しを停止。** 前日の rsETH 流出を受けて、金庫の余力を残すため。「状況がはっきりするまで」 | [TokenLogic の提案](https://governance.aave.com/t/arfc-pause-aave-buybacks/24686) (2026-04-22 掲示) |
+| 2025-04〜 | 買い戻しを開始。最初の半年は週に最大 100 万ドル (二次情報)。委員会が判断して市場で買う形 | 開始の月は下の TokenLogic の提案 (「2025 年 4 月の開始から」)。週の上限は [Crypto Briefing](https://cryptobriefing.com/aave-token-burn-aavenomics-3/) |
+| 2025-10-31 | 年 5,000 万ドル、週 25 万〜175 万ドルで期限なしに続ける案が可決 (Snapshot) | [ACI の提案](https://governance.aave.com/t/arfc-aave-buybacks-program-an-update/23290) |
+| 2026-03-04 | 年の予算を約 5,000 万ドルから約 3,000 万ドルに減らす提案。理由は貸し出しの収益が頂点から約 25% 減ったこと (2026-01 の収益は 795 万ドル、1 年前は 1,350 万ドル)。この時点の累計は **20.5 万 AAVE 超 (発行量の 1.28%)**。新しい予算での買い入れの見込みは 1 日約 292 AAVE | [TokenLogic の提案](https://governance.aave.com/t/arfc-buyback-program-budget-adjustment/24229)。Snapshot で 2026-03-15 に賛成 99.1% で可決 |
+| 2026-04-19 | **買い戻しを停止。** 前日の rsETH 流出を受けて、金庫の余力を残すため。「状況がはっきりするまで」 | [TokenLogic の提案](https://governance.aave.com/t/arfc-pause-aave-buybacks/24686) (2026-04-22 掲示)。Snapshot で 2026-05-01 に賛成 79.1%・棄権 20.3% で可決 (止めたのは投票の前) |
 | 2026-06-27 ごろ | **Aavenomics 3.0 が動き出したと Aave が発表。** 委員会の判断ではなく、仕組みが自動で買い続ける形に変わった。DAO の運営費も減らした | 二次情報 ([The Defiant](https://thedefiant.io/news/defi/aave-confirms-aavenomics-3-0-live-buybacks-dao-spending-cut)、[Whale Alert](https://whale-alert.io/stories/88c701030d2153/Aave-launches-Aavenomics-30-activating-automated-AAVE-buybacks-and-reducing-DAO-spending)) |
 | 2026-09-29 | 創業者が、買った AAVE を持ち続けるのではなく焼く (バーン) 案を検討中と発言。中身は未定 | 二次情報 (同じ Crypto Briefing の記事) |
 
-- **未確認のこと。** Aavenomics 3.0 の正式な仕様 (収益の何割を回すか、1 日に買う量、止める条件) は、ガバナンスの掲示板で見つけられなかった。報道には「収益の全部を回す」「1 日に約 292 AAVE」とあるが、一次情報で確かめていない。自動に変わってからの累計、買った AAVE を焼く案がその後どうなったかも未確認。
+- **未確認のこと。** Aavenomics 3.0 の正式な仕様 (収益の何割を回すか、1 日に買う量、止める条件) は、ガバナンスの掲示板と Snapshot (aavedao.eth) で探したが見つからなかった (2026-12-12)。The Defiant の記事も「自動の買い戻しが動いている」とだけで、割合や量は書いていない。報道にある「1 日に約 292 AAVE」は、2026-03 の予算見直しの提案にある見込みの数字 (年 3,000 万ドルのとき) で、3.0 の仕様として書かれたものではない。「収益の全部を回す」は一次情報で確かめていない。自動に変わってからの累計、買った AAVE を焼く案がその後どうなったかも未確認。
 - 2026-06-26 に AAVE は +15.4% (BTC +0.5%)。Aavenomics 3.0 の予告と開始の報道が出た週に当たる (関係は推測)。
 
 ### 2026-04 の rsETH 流出と WETH の凍結
 
 - 2026-04-18、KelpDAO の rsETH の橋渡しが破られ、裏付けの無い rsETH が Aave V3 の複数のチェーンの市場に入った。Aave は rsETH を凍結し、WETH の金利を調整した (上の TokenLogic の停止の提案に経緯がある)。
-- Aave の WETH は利用率が 100% になり、預けた人が約 11 日引き出せなかった。預かり証 (aWETH) の割引は最大 1〜1.5% ほどで 2〜3 日で閉じた。詳しくは [[チェーンの違い]] の 1 と [[実測結果]] の 10。
+- Aave の WETH は利用率が 100% になり、預けた人が約 11 日引き出せなかった。預かり証 (aWETH) の割引は手数料分を引いて最大 1〜1.5% ほど (検証で大口は最大 約 2.3%)、約 2 日で閉じた。詳しくは [[チェーンの違い]] の 1 と [[実測結果]] の 10。
 - **AAVE の値段 (Binance 現物の日足):** 04-18 に -11.9% (BTC -1.8%)、04-19 に -10.7% (BTC -2.5%)。2 日で 114.8 → 90.28 USDT、約 -21%。
 - 損失の最終的な額と、誰が負担したかは、このページでは確かめていない (未確認)。
 
 ### ガバナンスの動き
 
 - **開発会社 (Aave Labs) と DAO の関係が争点。** 2025-12 に「ドメインや名前などの権利を DAO の側に移すか」の投票があり、反対 55.29%、棄権 41.21%、賛成 3.5% で否決された ([Cointelegraph](https://cointelegraph.com/news/aave-governance-vote-rejected-brand-ownership-dao)、2025-12-26。二次情報)。
-- 2026-04-12 に「Aave Will Win」の枠組みの最初の投票が約 75% の賛成で可決。Aave Labs に 2,500 万ドルと 75,000 AAVE (4 年かけて渡す) を出し、代わりに Aave の名前がつく製品の収益をすべて DAO に入れる、という内容。3 月の予備投票は賛成 52.58% と割れていた (The Block・Cointelegraph の記事。検索結果の要約で確認、二次情報)。
+- 2026-04-12 に「Aave Will Win」の枠組みの最初の投票が約 75% の賛成で可決。Aave Labs に 2,500 万ドルと 75,000 AAVE (4 年かけて渡す) を出し、代わりに Aave の名前がつく製品の収益をすべて DAO に入れる、という内容。その前の Snapshot (ARFC) は 2026-04-04 に賛成 80.7% で通過。3 月の予備投票は賛成 52.58% と割れていた (The Block の本文で確認。賛成 522,780・反対 175,310 AAVE。二次情報。Snapshot の数字は公開 API で確認)。
 - 大きな投票の前後に値段が動くことがある。投票の日程と結果は [governance.aave.com](https://governance.aave.com/) に出る。
 
 ## 流動性と主な取引の場 (実測)
@@ -56,7 +57,7 @@
 - **Hyperliquid の比重が大きい。** Hyperliquid の perp の代金は Binance 先物の約 28% で、ほかの 3 銘柄 (BNB 約 1.5%、SUI 約 3%、ENA 約 10%) より高い。建玉は約 36.3 万 AAVE (約 3,200 万ドル)。ただし板の上位 20 段の合計は買い・売りとも約 2.1 万ドル (1 回の取得) で、置いてある量は薄い。
 - 出来高は先物が中心。Binance では先物の代金が現物の約 10 倍。
 - Binance 現物 AAVEUSDT の直近 30 日の平均は 1 日あたり約 1,180 万 USDT。直近 90 日では平日が平均 1,930 万、土日が 1,360 万 USDT で、週末は約 30% 薄い。
-- 国内の取引所での扱いは未確認。
+- 国内では、調べた 5 社 (bitFlyer・bitbank・GMO コイン・Coincheck・BitTrade) の公開 API に円建ての組が無かった (2026-12-12。[[銘柄の特徴の比較]] の表 2)。販売所だけの扱いは見ていない。
 - 出典 (公開 API): Binance `https://data-api.binance.vision/api/v3/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`・`/klines`、Binance 先物 `https://fapi.binance.com/fapi/v1/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`、Bybit `https://api.bybit.com/v5/market/tickers`・`/instruments-info`、OKX `https://www.okx.com/api/v5/market/ticker`、Coinbase Exchange `https://api.exchange.coinbase.com/products/AAVE-USD`・`/stats`・`/ticker`、Hyperliquid `POST https://api.hyperliquid.xyz/info` (`metaAndAssetCtxs`・`l2Book`)
 
 ## 値動きの癖 (実測)
@@ -120,6 +121,8 @@ Binance 現物 AAVEUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-
 - https://governance.aave.com/t/arfc-buyback-program-budget-adjustment/24229 (2026-03-04。予算の見直しと累計)
 - https://governance.aave.com/t/arfc-pause-aave-buybacks/24686 (2026-04-22。買い戻しの停止と rsETH の経緯)
 - https://governance.aave.com/t/restart-aave-buy-backs/24936 (2026-05-18。再開を求める利用者の書き込み。公式の提案ではない)
+- https://governance.aave.com/t/arfc-aave-buybacks-program-an-update/23290 (2025-10-22。年 5,000 万ドルの継続案)
+- Snapshot `https://hub.snapshot.org/graphql` (aavedao.eth の投票結果: 2025-10-31・2026-03-15・2026-04-04・2026-05-01)
 - https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding
 - https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size
 
@@ -129,7 +132,7 @@ Binance 現物 AAVEUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-
 - https://whale-alert.io/stories/88c701030d2153/Aave-launches-Aavenomics-30-activating-automated-AAVE-buybacks-and-reducing-DAO-spending (2026-06-27)
 - https://cryptobriefing.com/aave-token-burn-aavenomics-3/ (2026-09-29)
 - https://cointelegraph.com/news/aave-governance-vote-rejected-brand-ownership-dao (2025-12-26)
-- https://www.theblock.co/post/397138/aave-dao-approves-25-million-aave-labs-funding-grant-in-binding-aave-will-win-vote 、 https://cointelegraph.com/news/aave-dao-approves-25m-funding-aave-labs-aave-will-win-framework (本文は読まず、検索結果の要約で確認)
+- https://www.theblock.co/post/397138/aave-dao-approves-25-million-aave-labs-funding-grant-in-binding-aave-will-win-vote (2026-04-12。本文を確認)、 https://cointelegraph.com/news/aave-dao-approves-25m-funding-aave-labs-aave-will-win-framework (本文は読まず、検索結果の要約で確認)
 - DefiLlama `https://api.llama.fi/protocols`・`/summary/fees/aave` (預かり額と収益)
 - CoinGecko `https://api.coingecko.com/api/v3/coins/markets` (流通量と時価総額)
 
@@ -144,4 +147,8 @@ Binance 現物 AAVEUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-
 
 ## 検証
 
-未検証
+2026-12-12 (別の担当が数字・日付・記述を出典と公開 API で照合)
+
+- 計算: `scripts/pages4.py` の計算が決まりどおりなのを確かめ、AAVEUSDT と BTCUSDT の日足、Hyperliquid と Binance の funding を自分で取り直した。表の値はすべて合った。
+- 記述: 予算見直しの提案 (累計 20.5 万 AAVE 超・1.28%・2026-01 の収益 795 万ドル)、停止の提案 (2026-04-19 から停止)、「Aave Will Win」の可決 (約 75%) を一次情報・本文で照合して一致。
+- 直したもの: 買い戻しの開始を「2025 年の初め」→「2025-04」。予算見直しと停止の投票結果 (未確認 → 可決) と、2025-10 の継続案を足した。「1 日に約 292 AAVE」は Aavenomics 3.0 の仕様ではなく 2026-03 の予算見直しの見込みだと直した。国内の扱いを「未確認」から「5 社に円の組なし」に。Aavenomics 3.0 の仕様は一次情報が見つからず未確認のまま。

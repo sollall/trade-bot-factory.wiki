@@ -19,9 +19,10 @@
 
 - **2026-08-27 に財団が提案、2026-09-02 13:59 UTC に投票が終了。** 賛成 約 1,779 万 ENA、反対 0、投票 88 件 (必要数は 500 万 ENA)。[Snapshot の提案](https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3) (数字は Snapshot の公開 API で取得)
 - **中身。** USDe の流通が決められた節目に届いたら、財団に入る純収益の 95% で ENA を市場から買う。提案文に「可決されたら、節目に届いたときに買い戻しを始める」とある (同じ提案の本文)。
-- **節目 (二次情報)。** 流通 75 億ドルで収益の 5%、100 億で 10%、150 億で 15%、200 億で 20% を財団に回す。流通は 14 日平均で見る。提案の表は画像で、数字は [KuCoin の記事](https://www.kucoin.com/blog/ethena-ena-tokenomics-buyback-vc-unlocks) と [Unchained](https://unchainedcrypto.com/ethena-buys-out-seed-investors-who-sold-ena-but-buybacks-need-usde-to-nearly-double/) による。Unchained は上の段を「250 億超で 25%」と書いていて、記事どうしで食い違う。
-- **まだ始まっていない (推測)。** 最初の節目 75 億ドルに対して、いまの流通は約 46.7 億ドル。あと約 6 割増える必要がある。買い戻しが実行された記録は見つからなかった (公式のダッシュボードは確かめていない。未確認)。
-- 2024 年の案は「収益を sENA の保有者に配る」だった。今回は「市場で ENA を買う」に変わった (Unchained、二次情報)。買った ENA をどうするか (焼くか、持つか) は未確認。
+- **節目。** 提案に貼られた表 (画像。Snapshot の本文にある IPFS の画像を開いて読んだ) では、USDe の流通 75 億ドルで純収益の 5%、100 億で 10%、150 億で 15%、200 億で 20%、250 億以上で 25% を買い戻しに回す。表の注記は「数字は例示」。[Unchained](https://unchainedcrypto.com/ethena-buys-out-seed-investors-who-sold-ena-but-buybacks-need-usde-to-nearly-double/) の「250 億超で 25%」は表と合う。[KuCoin の記事](https://www.kucoin.com/blog/ethena-ena-tokenomics-buyback-vc-unlocks) は 25% の段を載せていない。
+- **流通の測り方。** 「14 日平均で見る」は、リスク委員会の Blockworks Advisory が掲示板で勧めたもの (2026-08-27 の書き込み) で、提案の本文には無い。採用されたかは未確認。
+- **まだ始まっていない (推測)。** 最初の節目 75 億ドルに対して、いまの流通は約 46.7 億ドル (DefiLlama、2026-12-12)。あと約 6 割増える必要がある。条件に届いていないので始まっていないはずで、買い戻しが実行された記録も見つからなかった (公式のダッシュボードは画面で組み立てる作りで中身を読めなかった。未確認)。
+- 2024 年の案は「収益を sENA の保有者に配る」だった。今回は「市場で ENA を買う」に変わった (Unchained、二次情報)。買った ENA をどうするか (焼くか、持つか) は提案に書かれておらず、掲示板では「別の提案で決める設定」という書き込みがある (2026-10-12)。決まったかは未確認。
 
 ### 供給とアンロック
 
@@ -54,7 +55,7 @@
 - Hyperliquid の現物にも UENA/USDC (Unit 経由の ENA) があるが、24h は約 8.5 万ドル。
 - 出来高は先物が中心。Binance では先物の代金が現物の約 8 倍。
 - Binance 現物 ENAUSDT の直近 30 日の平均は 1 日あたり約 2,790 万 USDT。直近 90 日では平日が平均 4,210 万、土日が 3,290 万 USDT で、週末は約 22% 薄い。
-- 国内の取引所での扱いは未確認。
+- 国内では、調べた 5 社 (bitFlyer・bitbank・GMO コイン・Coincheck・BitTrade) の公開 API に円建ての組が無かった (2026-12-12。[[銘柄の特徴の比較]] の表 2)。販売所だけの扱いは見ていない。
 - 出典 (公開 API): Binance `https://data-api.binance.vision/api/v3/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`・`/klines`、Binance 先物 `https://fapi.binance.com/fapi/v1/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`、Bybit `https://api.bybit.com/v5/market/tickers`・`/instruments-info`、OKX `https://www.okx.com/api/v5/market/ticker`、Coinbase Exchange `https://api.exchange.coinbase.com/products/ENA-USD`・`/stats`・`/ticker`、Hyperliquid `POST https://api.hyperliquid.xyz/info` (`metaAndAssetCtxs`・`spotMetaAndAssetCtxs`・`l2Book`)
 
 ## 値動きの癖 (実測)
@@ -120,7 +121,7 @@ Binance 現物 ENAUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 - https://docs.ethena.fi/backing-assets/protocol-revenue
 - https://docs.ethena.fi/protocol-overview/reserve-fund
 - https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3 (提案の本文と投票結果。`https://hub.snapshot.org/graphql` で取得)
-- https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830 (提案の掲示と、2026-09-08 の「可決」の書き込み)
+- https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830 (提案の掲示、2026-09-08 の「可決」の書き込み、リスク委員会の意見。`/t/ena-fee-switch-activation/830.json` で取得)
 - https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding
 - https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size
 
@@ -142,4 +143,8 @@ Binance 現物 ENAUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 ## 検証
 
-未検証
+2026-12-12 (別の担当が数字・日付・記述を出典と公開 API で照合)
+
+- 計算: `scripts/pages4.py` の計算が決まりどおりなのを確かめ、ENAUSDT と BTCUSDT の日足、Hyperliquid と Binance の funding を自分で取り直した。表の値はすべて合った。
+- 記述: Snapshot の投票 (賛成 約 1,779 万 ENA・反対 0・88 件、2026-09-02 13:59 UTC 終了)、掲示板の「可決」の書き込み (2026-09-08)、公式文書の配分と解除の決まり (2024-03-05 開始) を照合して一致。
+- 直したもの: 買い戻しの節目を二次情報から提案の表 (一次情報) に差し替え、250 億以上で 25% の段を足した。「14 日平均」は提案ではなくリスク委員会の勧めだと書き分けた。USDe の流通は取り直しても約 46.9 億ドルでほぼ同じ。国内の扱いを「未確認」から「5 社に円の組なし」に。買い戻しが始まったかは、条件 (75 億ドル) に届いていないので始まっていないはず、としたが実行の記録は未確認のまま。

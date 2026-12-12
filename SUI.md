@@ -18,9 +18,9 @@
 
 - 出回っている量は約 41.6 億枚 (上限の 41.6%)。時価総額は約 24 億ドル (Tokenomist と CoinGecko、2026-12-12。どちらも二次情報)。
 - **毎月 1 日ごろに解除がある。** 次は 2027-01-01 に約 1,284 万枚 (出回っている量の 0.31%、約 740 万ドル)。受け取るのは初期の貢献者、コミュニティ向けの準備金、開発会社 (Mysten Labs) の金庫 ([Tokenomist](https://tokenomist.ai/sui)、二次情報)。
-- 2026-12-01 の解除は、情報源によって約 720 万〜1,400 万枚と開きがあった (DefiLlama・TechFlow・Coinranking の記事。検索結果の要約で確認、二次情報)。集計する範囲の違いとみられるが、どれが正しいかは未確認。
-- **1 年前より小さくなっている。** 2025-12-01 の解除は約 5,554 万枚と報じられていた (二次情報)。投資家と初期メンバーの 3 年の解除が終わりに近づいたため、という解説がある ([KuCoin の記事](https://www.kucoin.com/blog/sui-three-year-unlock-ends-inflation-pressure-eases-in-2026)、二次情報。公式の数字では確かめていない)。
-- 解除の予定は 2030 年まで続く。Tokenomist の区分では、全体の約 52% が「2030 年より後に出る分」。公式の予定表は図だけで、月ごとの枚数は本文から読めなかった (未確認)。Sui Foundation は「予定は調整することがある」と書いている。[Sui: Token release schedule](https://www.sui.io/blog/token-release-schedule)
+- 2026-12-01 の解除は、情報源によって大きく開きがある。記事では約 720 万〜1,400 万枚 (TechFlow・Coinranking。検索結果の要約で確認、二次情報)。DefiLlama の公開データ (`https://defillama-datasets.llama.fi/emissions/sui`、2026-12-12 取得) の予定表では、2026-12-01 と 2027-01-01 はどちらも約 8,241 万枚 (Community Reserve 約 5,860 万 + Mysten Labs Treasury 約 2,381 万)。ただしこの予定表の累計は 2026-12-12 時点で約 74.8 億枚と、実際に出回っている約 41.6 億枚よりずっと多く、「予定の上限」で実際に市場に出た量ではないとみられる (推測)。実際の月ごとの枚数は未確認。
+- **1 年前より小さくなっている。** 2025-12-01 の解除は約 5,554 万枚と報じられていた (二次情報)。DefiLlama の予定表では、この 5,556 万枚は Early Contributors の分で、2026-12 からはこの区分の毎月の解除が無くなっている。投資家と初期メンバーの 3 年の解除が終わりに近づいたため、という解説がある ([KuCoin の記事](https://www.kucoin.com/blog/sui-three-year-unlock-ends-inflation-pressure-eases-in-2026)、二次情報。公式の数字では確かめていない)。
+- 解除の予定は 2030 年まで続く。Tokenomist の区分では、全体の約 52% が「2030 年より後に出る分」。公式の予定表は図だけで、月ごとの枚数は本文から読めなかった (2026-12-12 に再確認。未確認のまま)。Sui Foundation は「予定は調整することがある」と書いている。[Sui: Token release schedule](https://www.sui.io/blog/token-release-schedule)
 
 ### 過去のチェーン停止
 
@@ -64,7 +64,7 @@ DefiLlama の集計 (2026-12-12 取得、二次情報)。Sui 全体の預かり�
 - Hyperliquid の SUI perp の建玉は約 2,164 万 SUI (約 1,255 万ドル)。板の上位 20 段の合計は買い約 2.2 万ドル、売り約 11 万ドル (1 回の取得)。薄い。
 - Binance では先物の代金が現物の約 7 倍。
 - Binance 現物 SUIUSDT の直近 30 日の平均は 1 日あたり約 2,570 万 USDT。直近 90 日では平日が平均 5,480 万、土日が 4,600 万 USDT で、週末は約 16% 薄い (直近 30 日は 90 日の平均の半分ほどに減っている)。
-- 国内の取引所での扱いは未確認。
+- 国内では bitbank・GMO コイン・Coincheck・BitTrade に円建ての板がある (各社の公開 API、2026-12-12 に確認。[[銘柄の特徴の比較]] の表 2)。販売所だけの扱いは見ていない。
 - 出典 (公開 API): Binance `https://data-api.binance.vision/api/v3/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`・`/klines`、Binance 先物 `https://fapi.binance.com/fapi/v1/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`、Bybit `https://api.bybit.com/v5/market/tickers`・`/instruments-info`、OKX `https://www.okx.com/api/v5/market/ticker`、Coinbase Exchange `https://api.exchange.coinbase.com/products/SUI-USD`・`/stats`・`/ticker`、Hyperliquid `POST https://api.hyperliquid.xyz/info` (`metaAndAssetCtxs`・`l2Book`)
 
 ## 値動きの癖 (実測)
@@ -134,6 +134,7 @@ Binance 現物 SUIUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 二次情報 (2026-12-12 に確認):
 
 - https://tokenomist.ai/sui (出回っている量、次の解除、配分の区分)
+- DefiLlama `https://defillama-datasets.llama.fi/emissions/sui` (解除の予定表の数字)
 - https://www.kucoin.com/blog/sui-three-year-unlock-ends-inflation-pressure-eases-in-2026
 - https://cointelegraph.com/news/dedaub-cetus-hack-post-mortem 、 https://blockworks.co/news/suis-decentralization-dex-put-to-the-test (Cetus の流出)
 - DefiLlama `https://api.llama.fi/protocols`・`/v2/chains`・`/overview/dexs/Sui` (預かり額と DEX の出来高)
@@ -150,4 +151,8 @@ Binance 現物 SUIUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 ## 検証
 
-未検証
+2026-12-12 (別の担当が数字・日付・記述を出典と公開 API で照合)
+
+- 計算: `scripts/pages4.py` の計算が決まりどおりなのを確かめ、SUIUSDT と BTCUSDT の日足、Hyperliquid と Binance の funding を自分で取り直した。表の値はすべて合った。
+- 記述: 2026-01-14 と 2026-05-28〜30 の停止 (公式の事後報告。3 回目は 05-29 20:30〜05-30 02:20 UTC ごろの約 5.8 時間)、上限 100 億枚と開始時の約 5% (公式)、次の解除 2027-01-01 に約 1,284 万枚 (Tokenomist) を照合して一致。
+- 直したもの: 国内の扱いを「未確認」から 4 社に。月ごとの解除に DefiLlama の予定表の数字を足した (情報源どうしの食い違いは残る)。月ごとの公式の枚数は未確認のまま。

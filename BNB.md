@@ -20,11 +20,11 @@
 | 回 | 発表日 | 焼いた量 | 当時の金額 | 残りの発行量 | 出どころ |
 |---|---|---|---|---|---|
 | 37 回 | 2026-10-19 | 1,646,196.44 BNB | 約 11.97 億ドル | 131,512,085 BNB (10:05 UTC) | [公式](https://www.bnbchain.org/en/blog/37th-bnb-burn) |
-| 36 回 | 2026-07-15 | 1,615,827.795 BNB | 約 9.32 億ドル | 約 1.3317 億 BNB | 二次情報 ([Crypto Briefing](https://cryptobriefing.com/bnb-chain-36th-quarterly-token-burn/)) |
+| 36 回 | 2026-07-15 | 1,615,827.795 BNB | 約 9.32 億ドル | 133,166,127.91 BNB (10:35 UTC) | [公式](https://www.bnbchain.org/en/blog/36th-bnb-burn) |
 | 35 回 | 2026-04-15 | 1,569,307.34 BNB | 約 10.2 億ドル | 134,786,916.53 BNB (11:55 UTC) | [公式](https://www.bnbchain.org/en/blog/35th-bnb-burn) |
-| 34 回 | 2026-01-15 | 約 137 万 BNB | 約 12.8 億ドル | 未確認 | 二次情報 ([CryptoSlate](https://cryptoslate.com/bnb-chain-kicks-off-2026-with-its-34th-bnb-token-burn/)) |
+| 34 回 | 2026-01-15 | 1,371,803.77 BNB (うち 100.1 BNB は Pioneer Burn) | 約 12.77 億ドル | 136,361,374.34 BNB (時刻の記載なし) | [公式](https://www.bnbchain.org/en/blog/34th-bnb-burn) |
 
-- 1 回あたり発行量の約 1.2% が減っている (37 回: 164.6 万 ÷ 1.315 億)。次の 38 回は 2027-01 ごろのはずだが、日付は未確認。
+- 1 回あたり発行量の約 1.2% が減っている (37 回: 164.6 万 ÷ 1.315 億)。次の 38 回は、これまでの間隔 (1・4・7・10 月の中旬) なら 2027-01 中旬になるはず (推測)。2026-12-12 時点で公式の告知は無く、日付は未確認。
 - 流通量は約 1.315 億 BNB、時価総額は約 589 億ドル (CoinGecko、2026-12-12。二次情報)。
 
 ## 流動性と主な取引の場 (実測)
@@ -43,7 +43,7 @@
 - Hyperliquid の BNB perp の建玉は約 40,350 BNB (約 1,810 万ドル)。板の上位 20 段の合計は買い約 13 万ドル、売り約 17 万ドル (1 回の取得)。
 - Binance では先物の代金が現物の約 3.3 倍。
 - Binance 現物 BNBUSDT の直近 30 日の平均は 1 日あたり約 9,470 万 USDT。直近 90 日では平日が平均 1.02 億、土日が 7,540 万 USDT で、週末は約 26% 薄い。
-- 国内の取引所での扱いは未確認。
+- 国内では bitbank・GMO コイン・BitTrade に円建ての板がある (各社の公開 API、2026-12-12 に確認。[[銘柄の特徴の比較]] の表 2)。販売所だけの扱いは見ていない。
 - 出典 (公開 API): Binance `https://data-api.binance.vision/api/v3/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`・`/klines`、Binance 先物 `https://fapi.binance.com/fapi/v1/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`、Bybit `https://api.bybit.com/v5/market/tickers`・`/instruments-info`、OKX `https://www.okx.com/api/v5/market/ticker`、Coinbase Exchange `https://api.exchange.coinbase.com/products/BNB-USD`・`/stats`・`/ticker`、Hyperliquid `POST https://api.hyperliquid.xyz/info` (`metaAndAssetCtxs`・`l2Book`)
 
 ## 値動きの癖 (実測)
@@ -113,7 +113,9 @@ Binance 現物 BNBUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 - https://www.binance.com/en/bnb
 - https://www.bnbchain.org/en/blog/37th-bnb-burn
+- https://www.bnbchain.org/en/blog/36th-bnb-burn
 - https://www.bnbchain.org/en/blog/35th-bnb-burn
+- https://www.bnbchain.org/en/blog/34th-bnb-burn
 - https://docs.bnbchain.org/bnb-smart-chain/overview/
 - https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26316 (2023-06-05 の提訴と 2025-05-29 の取り下げ)
 - https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution (本文は取得できず、検索結果の要約で確認)
@@ -122,8 +124,6 @@ Binance 現物 BNBUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 二次情報 (2026-12-12 に確認):
 
-- https://cryptobriefing.com/bnb-chain-36th-quarterly-token-burn/ (36 回のバーン)
-- https://cryptoslate.com/bnb-chain-kicks-off-2026-with-its-34th-bnb-token-burn/ (34 回のバーン)
 - CoinGecko `https://api.coingecko.com/api/v3/coins/markets` (流通量と時価総額)
 
 実測に使った公開 API (読み取りだけ、認証なし。スクリプトは `scripts/pages4.py`):
@@ -137,4 +137,9 @@ Binance 現物 BNBUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 ## 検証
 
-未検証
+2026-12-12 (別の担当が数字・日付・記述を出典と公開 API で照合)
+
+- 計算: `scripts/pages4.py` を読み、ボラ (対数収益率 × √365)・相関とベータ (普通の騰落率)・funding の年率・週末 (UTC の土日) の切り方が決まりどおりなのを確かめた。BNBUSDT と BTCUSDT の日足、Hyperliquid と Binance の funding を自分で取り直し、表の値 (ボラ・相関・ベータ・5% 超の日数・週末の代金と値動き・funding の平均・年率・マイナスの割合・最大と最小) がすべて合った。
+- 記述: 37・35 回のバーンの公式記事、BSC のブロック間隔 (公式文書)、米国の現物 ETF (CoinDesk) を照合して一致。
+- 直したもの: 36 回と 34 回のバーンを二次情報から公式記事に差し替え (34 回は 約 137 万 → 1,371,803.77 BNB、残りの発行量を追記)。国内の扱いを「未確認」から 3 社に。38 回の日付は公式の告知が無く未確認のまま。
+- スクリプト: funding の年率を「合計 ÷ 日数 × 365」に改めた (値は変わらない)。

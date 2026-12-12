@@ -10,7 +10,7 @@
 
 ## 何のための通貨か
 
-以下は発行者のサイトの利用規約と料金表による ([gold.tether.to](https://gold.tether.to/)。料金表は 2025-01-27 更新)。サイトは画面で組み立てる作りなので、配信されている本文を直接読んで確かめた。
+以下は発行者のサイトの利用規約と料金表による ([gold.tether.to](https://gold.tether.to/)。利用規約は 2025-09-09、料金表は 2025-01-27 更新)。サイトは画面で組み立てる作りなので、配信されている本文を直接読んで確かめた。
 
 - **発行者。** TG Commodities, S.A. de C.V.。もとは英領バージン諸島の TG Commodities Limited で、2025-01-27 にエルサルバドルに移った。同国のデジタル資産の当局からステーブルコインの発行者としての認可を受けている、と規約にある。
 - **裏付け。** 1 枚が、保管業者が預かる金の延べ棒 (LBMA の London Good Delivery 規格。番号・重さ・純度で 1 本ずつ特定できる) の 1 トロイオンス分の持ち分。保管場所は本文からは確かめられなかった (未確認。受け渡しはスイス国内)。
@@ -66,7 +66,7 @@
 - Bybit 先物の建玉は約 31,800 XAUT (約 1.18 億ドル)。
 - Binance の XAUT は新しい。現物 XAUTUSDT の日足は 2026-03-26 からで、先物の funding の設定も同じ日付。Bybit の先物は 2025-04-03 からある (`instruments-info` の `launchTime`)。
 - Binance 現物 XAUTUSDT の直近 30 日の平均は 1 日あたり約 2,290 万 USDT。直近 90 日では平日が平均 2,990 万、土日が 1,140 万 USDT で、**週末は約 6 割薄い**。
-- 国内の取引所での扱いは未確認。DEX (Uniswap V3 型) の XAUt/USDT プールの様子は [[実測結果]] の 9 にある。
+- 国内では、bitFlyer・bitbank・GMO コイン・Coincheck・BitTrade の公開 API に XAUT の円建ての組は無かった (2026-12-12 に確認)。販売所だけの扱いは見ていない。DEX (Uniswap V3 型) の XAUt/USDT プールの様子は [[実測結果]] の 9 にある。
 - 出典 (公開 API): Binance `https://data-api.binance.vision/api/v3/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`・`/klines`、Binance 先物 `https://fapi.binance.com/fapi/v1/ticker/24hr`・`/ticker/bookTicker`・`/exchangeInfo`、Bybit `https://api.bybit.com/v5/market/tickers`・`/instruments-info`、OKX `https://www.okx.com/api/v5/market/ticker`、Coinbase Exchange `https://api.exchange.coinbase.com/products/XAUT-USD` (404)、Hyperliquid `POST https://api.hyperliquid.xyz/info` (`metaAndAssetCtxs`・`spotMetaAndAssetCtxs`・`l2Book`)
 
 ## 値動きの癖 (実測)
@@ -124,7 +124,7 @@ Hyperliquid に XAUT の perp は無いので、Binance と Bybit で測った�
 
 一次情報 (すべて 2026-12-12 に確認):
 
-- https://gold.tether.to/ (利用規約「Gold Token Terms of Sale and Service」と料金表「Gold Token Fee Schedule」。サイトが配信している本文を読んだ)
+- https://gold.tether.to/ (利用規約「Gold Token Terms of Sale and Service」と料金表「Gold Token Fee Schedule」。サイトが配信している本文を読んだ。2026-12-12 に別の担当も同じ本文で照合)
 - https://app.tether.to/transparency.json (Tether の公開値。XAUt のチェーンごとの発行量)
 - https://www.paxos.com/pax-gold (PAXG の発行者・監督・保管料)
 
@@ -145,4 +145,8 @@ Hyperliquid に XAUT の perp は無いので、Binance と Bybit で測った�
 
 ## 検証
 
-未検証
+2026-12-12 (別の担当が数字・日付・記述を出典と公開 API で照合)
+
+- 計算: `scripts/pages4.py` の計算 (Bybit の日足への差し替えを含む) が決まりどおりなのを確かめ、Bybit 先物と Binance 現物の XAUTUSDT・BTCUSDT の日足、Binance の funding を自分で取り直した。表の値 (ボラ・相関・ベータ・週末の代金と値動き・funding) はすべて合った。
+- 記述: 利用規約と料金表の本文で、発行者 (2025-01-27 にエルサルバドルへ移転)、同国の当局の認可、最小 50 枚・手数料 0.25%・確認料 150 USDT、430 枚単位の引き換え、スイス国内での受け渡し、凍結と締め出しの権限、London Good Delivery の延べ棒を照合して一致。Tether の公開値 (Ethereum 827,417.63 枚・BNB Chain 14,948.324 枚、2026-12-07 23:30 UTC) も一致。
+- 直したもの: 利用規約の更新日を足した。国内の扱いを「未確認」から「5 社に円の組なし」に。BNB Chain の分が内数かどうか、保管場所は未確認のまま。
