@@ -10,6 +10,8 @@
  4. 発行量 (各チェーンの totalSupply / Solana の getTokenSupply)、いまの交換比率
  5. Lido の引き出し待ち、止める関数 (paused) の有無
  6. CoinGecko の流通量、7. 過去の大きなずれ (2022 WBTC・stETH、2025-10-10 Binance)
+ 8. CoinGecko の日次価格 (vs BTC・ETH・SOL)。取引所にも DefiLlama にも点が無いもの (tBTC・LBTC など) 用。集計値なので粗い
+ 9. 止める・凍結の関数と、押せる役のアドレス (バイトコードの関数セレクタと、pauser() などの読み取り。Safe なら何人中何人か)
 
 騰落率は普通の騰落率 (終値 ÷ 前の終値 − 1)。時刻はすべて UTC。
 """
@@ -378,6 +380,7 @@ for name, fn in [
     ("mETH → ETH (Staking.mETHToETH)", lambda: call("ethereum", "0xe3cBd06D7dadB3F4e6557bAb7EdD924CD1489E8f", "mETHToETH(uint256)", ONE) / 1e18),
     ("sUSDe → USDe (convertToAssets)", lambda: call("ethereum", "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497", "convertToAssets(uint256)", ONE) / 1e18),
     ("sUSDS → USDS (convertToAssets)", lambda: call("ethereum", "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD", "convertToAssets(uint256)", ONE) / 1e18),
+    ("LBTC → BTC (getRate)", lambda: call("ethereum", "0x8236a87084f8B84306f72007F36F2618A5634494", "getRate()") / 1e18),
 ]:
     v = safe(name, fn)
     if v is not None:
@@ -396,6 +399,12 @@ for name, addr in [("WBTC", "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"), ("cbB
     v = safe(f"{name} paused()", lambda: call("ethereum", addr, "paused()"))
     if v is not None:
         print(f"{name} の paused(): {bool(v)} (関数がある = 止める仕組みがある)")
+v = safe("sUSDe cooldownDuration", lambda: call("ethereum", "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497", "cooldownDuration()"))
+if v is not None:
+    print(f"sUSDe の cooldownDuration(): {v} 秒 ({v / 86400:.2f} 日。0 なら待ち無しで戻せる)")
+v = safe("LBTC getRedeemForBtcMinAmount", lambda: call("ethereum", "0x8236a87084f8B84306f72007F36F2618A5634494", "getRedeemForBtcMinAmount()"))
+if v is not None:
+    print(f"LBTC の戻す最小 (getRedeemForBtcMinAmount): {v / 1e8:.8f} LBTC (手数料は別)")
 
 # ---------- 6. CoinGecko の流通量 (チェーンをまたいだ合計の目安。UBTC などコントラクトから読めないもの用) ----------
 print("\n== 6. CoinGecko の流通量 (全チェーン合計の目安) ==")
@@ -481,3 +490,96 @@ for label, d0 in [("2022-05〜2022-12", "2022-05-01"), ("2023-01〜2023-08", "20
         under = [d for d in r if r[d] < 0.97]
         if under:
             print(f"   3% 超の割引だった日: {len(under)} 日 (最初 {under[0]}、最後 {under[-1]})")
+
+
+# ---------- 8. CoinGecko の日次価格 (vs BTC・ETH・SOL) ----------
+print("\n== 8. CoinGecko の日次価格 (ラップ ÷ 元。集計値なので粗い) ==")
+for cid, vs, peg in [("tbtc", "btc", True), ("lombard-staked-btc", "btc", False), ("solv-btc", "btc", True),
+                     ("ignition-fbtc", "btc", True), ("binance-bitcoin", "btc", True), ("coinbase-wrapped-btc", "btc", True),
+                     ("unit-bitcoin", "btc", True), ("kelp-dao-restaked-eth", "eth", False), ("rocket-pool-eth", "eth", False),
+                     ("wrapped-eeth", "eth", False), ("msol", "sol", False), ("jupiter-staked-sol", "sol", False)]:
+    j = safe(cid, lambda: get(f"https://api.coingecko.com/api/v3/coins/{cid}/market_chart?vs_currency={vs}&days={DAYS}&interval=daily"))
+    if j:
+        # 最後の点は「いま」の値なので落とし、UTC 0 時の点だけ使う
+        r = {t // 1000 + 86400: p for t, p in j["prices"] if (t // 1000) % 86400 == 0}
+        # 注意: 2026-12-12 の時点で ignition-fbtc と unit-bitcoin はまったく同じ値段の列を返した (独自の値段ではない)
+        show(f"{cid}/{vs.upper()} CoinGecko", r, peg=peg)
+    time.sleep(6)   # 鍵なしは 1 分に数回まで
+
+# ---------- 9. 止める・凍結の関数と、押せる役 ----------
+print("\n== 9. 止める・凍結の関数 (バイトコードに関数セレクタがあるか) と押せる役 ==")
+SL_IMPL = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"       # EIP-1967 の実装
+SL_ZOS = "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3"       # 古い zeppelinos の実装 (cbBTC・cbETH・WBETH)
+SL_BEACON = "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"    # EIP-1967 の beacon (SolvBTC)
+FUNCS = ["pause()", "blacklist(address)", "addBlacklist(address)", "addToBlacklist(address,bool)", "lockUser(address)",
+         "redistributeLockedAmount(address,address)", "mint(address,uint256)", "upgradeTo(address)", "upgradeToAndCall(address,bytes)"]
+ROLES = ["owner()", "pauser()", "blacklister()", "masterMinter()", "blacklistManager()"]
+
+
+def rpc_raw(chain, method, params):
+    return get(RPC[chain], {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).get("result")
+
+
+def raw_call(chain, to, sig):
+    try:
+        r = rpc_raw(chain, "eth_call", [{"to": to, "data": sel(sig)}, "latest"])
+        return r if r and r != "0x" else None
+    except Exception:
+        return None
+
+
+def who(chain, a):
+    """アドレスの種類: Safe なら何人中何人か、コードが無ければ EOA (鍵 1 つ)"""
+    t, o = raw_call(chain, a, "getThreshold()"), raw_call(chain, a, "getOwners()")
+    if t and o and len(o) > 130:
+        return f"Safe {int(t, 16)}/{int(o[66:130], 16)}"
+    req = raw_call(chain, a, "required()")        # 古い Gnosis MultiSigWallet
+    if req and o and len(o) > 130:
+        return f"複数署名 {int(req, 16)}/{int(o[66:130], 16)}"
+    code = rpc_raw(chain, "eth_getCode", [a, "latest"])
+    return "EOA" if code in ("0x", None) else "コントラクト"
+
+
+def codes(chain, a):
+    """本体と、プロキシなら実装のバイトコード"""
+    out = [rpc_raw(chain, "eth_getCode", [a, "latest"]) or ""]
+    for slot in (SL_IMPL, SL_ZOS):
+        v = rpc_raw(chain, "eth_getStorageAt", [a, slot, "latest"])
+        if v and int(v, 16):
+            out.append(rpc_raw(chain, "eth_getCode", ["0x" + v[-40:], "latest"]) or "")
+    v = rpc_raw(chain, "eth_getStorageAt", [a, SL_BEACON, "latest"])
+    if v and int(v, 16):
+        imp = raw_call(chain, "0x" + v[-40:], "implementation()")
+        if imp:
+            out.append(rpc_raw(chain, "eth_getCode", ["0x" + imp[-40:], "latest"]) or "")
+    return "".join(out).lower()
+
+
+for name, chain, a in [("WBTC", "ethereum", "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"),
+                       ("WBTC の Controller", "ethereum", "0xCA06411bd7a7296d7dbdd0050DFc846E95fEBEb7"),
+                       ("cbBTC", "ethereum", "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"),
+                       ("tBTC", "ethereum", "0x18084fbA666a33d37592fA2633fD49a74DD93a88"),
+                       ("LBTC", "ethereum", "0x8236a87084f8B84306f72007F36F2618A5634494"),
+                       ("FBTC", "ethereum", "0xC96dE26018A54D51c097160568752c4E3BD6C364"),
+                       ("SolvBTC", "ethereum", "0x7A56E1C57C7475CCf742a1832B028F0456652F97"),
+                       ("BTCB", "bsc", "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c"),
+                       ("WETH", "ethereum", "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"),
+                       ("rETH", "ethereum", ADDR["rETH"]), ("cbETH", "ethereum", ADDR["cbETH"]),
+                       ("weETH", "ethereum", ADDR["weETH"]), ("rsETH", "ethereum", "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"),
+                       ("mETH", "ethereum", "0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa"),
+                       ("WBETH", "ethereum", "0xa2E3356610840701BDf5611a53974510Ae27E2e1"),
+                       ("sUSDe", "ethereum", "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"),
+                       ("sUSDS", "ethereum", "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD")]:
+    c = safe(name, lambda: codes(chain, a))
+    if c is None:
+        continue
+    has = [f for f in FUNCS if "63" + sel(f)[2:] in c]       # PUSH4 <セレクタ> を探す (見つからない = その名前の関数は無いはず)
+    roles = []
+    for r in ROLES:
+        v = raw_call(chain, a, r)
+        if v and len(v) == 66 and int(v, 16) and int(v, 16) < 2 ** 160:
+            roles.append(f"{r[:-2]}={'0x' + v[-40:]} ({who(chain, '0x' + v[-40:])})")
+    print(f"{name:20s} 関数: {', '.join(has) or 'なし'}")
+    if roles:
+        print(f"{'':20s} 役: {'; '.join(roles)}")
+    time.sleep(0.3)
