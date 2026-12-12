@@ -15,7 +15,7 @@
 - 最小単位は 0.00000001 BTC (1 satoshi、小数 8 桁)。[bitcoin.org FAQ](https://bitcoin.org/en/faq)
 - ブロックは平均で約 10 分に 1 つ。個々の承認はそれより早いことも遅いこともある。[bitcoin.org FAQ](https://bitcoin.org/en/faq)
 - 難易度は 2,016 ブロックごと (理想は 2 週間) に調整。採掘報酬は 100 ブロックたつまで使えない。[Bitcoin 開発者ガイド](https://developer.bitcoin.org/devguide/block_chain.html)
-- 半減期は 210,000 ブロックごと (約 4 年)。直近は 2024-04-20 (ブロック 840,000、報酬 3.125 BTC)。次はブロック 1,050,000 で 1.5625 BTC、時期は 2029 年ごろの見込み (採掘の速さで前後する)。[Bitcoin Wiki: Controlled supply](https://en.bitcoin.it/wiki/Controlled_supply) (コミュニティ運営の wiki。bitcoin.org の FAQ には日付の記載なし)
+- 半減期は 210,000 ブロックごと (約 4 年)。直近は 2024-04-20 (ブロック 840,000、報酬 3.125 BTC)。次はブロック 1,050,000 で 1.5625 BTC、時期は 2028 年 4 月ごろの見込み (2026-12-12 のブロック高 約 979,800 から 10 分 1 ブロックで計算。採掘の速さで前後する)。[Bitcoin Wiki: Controlled supply](https://en.bitcoin.it/wiki/Controlled_supply) (コミュニティ運営の wiki。bitcoin.org の FAQ には日付の記載なし)
 
 ## 流動性と主な取引の場 (実測)
 
