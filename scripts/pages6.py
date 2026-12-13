@@ -7,6 +7,7 @@ python3 -I scripts/pages6.py PEPE TRUMP   # 指定した通貨だけ
 日足は Binance 現物 (無ければ Binance USDⓈ-M 先物) の UTC 0 時区切り。最新の未確定の足は捨てる。
 ボラは対数収益率の標準偏差 × √365、相関とベータは普通の騰落率で BTCUSDT (同じ場) と比べる。
 funding は Hyperliquid `fundingHistory` (1 時間ごと) と Binance `GET /fapi/v1/fundingRate` の直近 90 日。
+年率は「期間の合計 ÷ 日数 × 365」。期間は取得時刻から数えた時刻で切る (2026-12-12 の検証で改めた。値は変わらない)。
 
 pages4.py から変えたもの:
 - 場ごとに銘柄名と単位が違うものを `FUT` と `HLN` で引く。PEPE は Binance 先物・Bybit 先物が
@@ -187,13 +188,16 @@ def hl_book(coin):
           f" 上位20段 買い {sum(float(x['px']) * float(x['sz']) for x in bids):,.0f} 売り {sum(float(x['px']) * float(x['sz']) for x in asks):,.0f} USD")
 
 
-def summarize(lab, fr, step_h):
-    print(f"  {lab}: {len(fr)} 回")
+def summarize(lab, rows, end):
+    """rows = [(時刻 ms, 率)]。期間は時刻で切る (間隔が途中で変わっても窓がずれない)。
+    年率 = 期間の合計 ÷ 日数 × 365 (この wiki の決まり)。"""
+    print(f"  {lab}: {len(rows)} 回")
     for days in (90, 30, 7):
-        n = int(days * 24 / step_h)
-        x = fr[-n:]
+        x = [r for t, r in rows if t > end - days * 86400000]
+        if not x:
+            continue
         m = sum(x) / len(x)
-        print(f"    直近{days}日: 平均 {m:.6%}/回 年率 {m * 24 / step_h * 365:.1%} マイナス {sum(1 for v in x if v < 0) / len(x):.0%}"
+        print(f"    直近{days}日: 平均 {m:.6%}/回 年率 {sum(x) / days * 365:.1%} マイナス {sum(1 for v in x if v < 0) / len(x):.0%}"
               f" 最大 {max(x):.5%} 最小 {min(x):.5%}")
 
 
@@ -219,7 +223,7 @@ def funding(coin):
     if rows:
         fr = [float(x["fundingRate"]) for x in rows]
         print(f"  HL {coin} funding {ts(rows[0]['time'])} - {ts(rows[-1]['time'])} UTC")
-        summarize("HL (1 時間ごと)", fr, 1)
+        summarize("HL (1 時間ごと)", [(x["time"], float(x["fundingRate"])) for x in rows], end)
         print(f"    金利分ちょうど (0.00125%/時) の割合 {sum(1 for v in fr if abs(v - 0.0000125) < 1e-12) / len(fr):.0%}")
     try:
         sym = bsym
@@ -240,7 +244,7 @@ def funding(coin):
             gaps = sorted({round((times[i] - times[i - 1]) / 3600000) for i in range(1, len(times))})
             step = 8 if not iv else iv["fundingIntervalHours"]
             print(f"  Binance {sym} funding {ts(b[0]['fundingTime'])} - {ts(b[-1]['fundingTime'])} UTC, 間隔 {gaps} 時間")
-            summarize(f"Binance ({step} 時間ごと)", [float(x["fundingRate"]) for x in b], step)
+            summarize(f"Binance ({step} 時間ごと)", [(x["fundingTime"], float(x["fundingRate"])) for x in b], end)
     except urllib.error.HTTPError as e:
         print("  Binance funding 取得失敗", e.code)
 
@@ -293,7 +297,8 @@ def extra(coin):
         t = [int(x["fundingRateTimestamp"]) for x in rows]
         gaps = sorted({round((t[i] - t[i - 1]) / 3600000) for i in range(1, len(t))})
         print(f"  Bybit {sym} funding {ts(t[0])} - {ts(t[-1])} UTC, 間隔 {gaps} 時間")
-        summarize(f"Bybit ({gaps[-1] if len(gaps) == 1 else gaps} 時間ごと)", [float(x["fundingRate"]) for x in rows], gaps[0])
+        summarize(f"Bybit ({gaps[-1] if len(gaps) == 1 else gaps} 時間ごと)",
+                  [(int(x["fundingRateTimestamp"]), float(x["fundingRate"])) for x in rows], end)
 
 
 EVENTS = {  # ページの本文で触れた日。日足終値どうしの騰落率と、その日の安値 (前日終値比) を出す

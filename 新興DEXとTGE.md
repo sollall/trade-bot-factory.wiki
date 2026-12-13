@@ -97,7 +97,7 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - 清算は気配から 0.5% 不利な値で行われる。
 - **売買の API は「先行公開」の段階。** 本番の入口は「近日」と書かれている。
 
-**Extended** — 公式文書で確認
+**Extended** — 公式文書で確認。くわしくは [[Extended]]
 
 - **板と RFQ の併用。** BTC・ETH・金などは板、ほとんどのアルトと個別株は RFQ (画面の板は参考表示で、業者が求めに応じて約定させる)。RFQ はいつも taker 手数料。
 - **maker 手数料は全市場で 0。** taker は暗号資産 0.035%〜0.021%、株など (RWA) 0.015%〜0.0085%、現物 0.055%〜0.025% (30 日の出来高で下がる)。XTEN を預けると 5〜30% 引き。
@@ -105,17 +105,17 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - **金庫 (Vault) は保険基金と貸し手を兼ねる。** 値付けはしない (以前の値付けの役目は「終了」と書かれている)。最低 5 USDC、預けて 24 時間は出せない、上限 2 億 USDC。
 - funding は 1 時間ごと。RFQ の銘柄は Binance か Hyperliquid の率に合わせる。
 - 300 以上の市場、最大 100 倍。運営は元 Revolut の人たち。
-- 決済のチェーンは Starknet から Circle の Arc に移った (2026-10-22、二次情報。公式の概要ページには Arc の名前が出てこない)。
+- 決済のチェーンは Starknet から Circle の Arc に移った (2026-10-22)。**2026-12-14 に直した**: 前は「二次情報。公式の概要ページには Arc の名前が出てこない」と書いていたが、公式文書の移行の告知 (2026-10-26 更新) と技術解説・API の文書が Arc と日付を明記している。
 
-**Paradex** — 公式文書で確認
+**Paradex** — 公式文書で確認。くわしくは [[Paradex]]
 
 - **個人 (画面から手で出す注文) は手数料 0。** perp・現物・オプションとも。代わりに **300 ms の遅延** と、1 秒 3 回・1 分 30 回の制限。
-- **API などのプロ口座は有料で遅延なし。** maker 0.005%、taker 0.045%〜0.035% (14 日の出来高で下がる)。DIME を預ける・DIME で払うなどの割引を重ねても下限は 0.0175%。制限は 1 秒 800 回。
+- **API などのプロ口座は有料で遅延なし。** maker 0.005%、taker 0.045%〜0.035% (14 日の出来高で下がる。公開 API の銘柄の設定は maker 0 / taker 0.02% で文書と合わず、どちらが引かれるかは未確認。2026-12-14 に足した。[[Paradex]])。DIME を預ける・DIME で払うなどの割引を重ねても下限は 0.0175%。制限は 1 秒 800 回。
 - **RPI (個人向けの価格改善)**: 流動性を出す業者が、個人の成行とだけ当たる指値を置ける。約定の優先順位はいちばん低い。
 - **注文・建玉・約定が外から見えない。** 運営のサーバー、自前のチェーン、Ethereum に載せるデータのどの段でも隠す。非常時に復号する鍵は「プライバシー評議会」(Paradex 財団、Paradex、Karnot) が持つ。
 - 期日つきのオプション (ヨーロッパ型、USDC 決済、日・週・月の満期) がある。「無期限オプション」は公式文書では確かめられなかった (未確認)。
 - 金庫は VTF と呼び、運用者が利益の 0〜20% を取る。perp・オプション・現物を 1 つの口座で運用する。
-- Starknet の技術を使った自前のチェーン (zk ロールアップ)。funding の式のページは見つからなかった (未確認)。
+- Starknet の技術を使った自前のチェーン (zk ロールアップ)。funding の式は公式文書 (https://docs.paradex.trade/risk/funding-mechanism) にある: 6 か所の板で測ったプレミアムの重み付き中央値を、毎秒計算し直す ([[Paradex]])。**2026-12-14 に直した** (前は「式のページは見つからなかった」)。
 
 **edgeX** — 公式文書で確認 (手数料の数字だけ二次情報)
 
@@ -124,7 +124,7 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - 手数料は 30 日の出来高で決まる。数字は公式の表が読めず、二次情報で maker 0.012% / taker 0.038%。
 - Amber Group が育てた DEX。スマホのアプリに力を入れている (二次情報)。米国の人は使えない (二次情報)。
 
-**GRVT** — 公式文書が読めず、すべて二次情報
+**GRVT** — くわしくは [[GRVT]]。**2026-12-14 に直した**: 前は「公式文書が読めず、すべて二次情報」と書いていたが、公式ヘルプ (help.grvt.io) は読めた。下の 1 つ目は公式ヘルプで確かめた。2 つ目と 3 つ目は二次情報のまま
 
 - **照合は運営のサーバー、決済は zkSync の技術を使った自前のチェーン (Validium)。** 取引の中身は外から見えない。
 - perp とオプションの板に加えて、組み合わせ取引の RFQ がある。
@@ -136,12 +136,12 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - 板方式、zk ロールアップ。**標準口座は手数料 0 で、成行と取り消しに 300 ms の遅延。**
 - Robinhood Chain 版が別にあり、DefiLlama では別の場として数えられている (建玉 1.2 億ドル)。
 
-**Aster** — 公式文書が読めず (403)、すべて二次情報
+**Aster** — くわしくは [[Aster]]。**2026-12-14 に直した**: 前は「公式文書が読めず (403)、すべて二次情報」と書いていたが、公式文書は docs.asterdexcorp.com で読めた。隠し注文、Shield Mode (20〜1001 倍)、下のチェーンと買い戻しは公式文書で確かめた。開始の年月と、利回りの付く証拠金の銘柄名は二次情報のまま
 
 - **隠し注文**: 指値が板に出ず、約定してから見える (2025-06 開始)。
 - **Shield Mode**: 板に注文を出さない取引。BTC・ETH で最大 1001 倍 (2025-12 開始)。
 - **利回りの付く資産を証拠金にできる** (asBNB、USDF)。
-- 自前のチェーン (Aster Chain) は 2026-03-17 稼働。2026-06 から手数料の 99% を買い戻しと焼却に回しているとの記述がある。
+- 自前のチェーン (Aster Chain) の稼働は、公式のロードマップでは 2026-03-16 (予定日と断り書きがある)、告知の投稿は 03-17。実際に動き出した時刻は未確認。**手数料の 99% で ASTER を買い戻し、買った分は全部、預けた人 (veASTER) に配る。同じ量を運営の持ち分 (チームの割り当てから先) から燃やす** (2026-06-17 の変更、公式のトークンのページ)。買ったものを燃やすのではない。**2026-12-14 に直した** (前は「2026-03-17 稼働。手数料の 99% を買い戻しと焼却に回している」)。
 
 **TRUE** — 二次情報
 
@@ -192,7 +192,7 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 
 - **「DEX」でも、照合は運営のサーバーという所がほとんど。** 約定の順番は運営が決める。止まったときに自分で引き出せる仕組み (脱出口) があるかは場ごとに違い、このページでは確かめていない (未確認)。
 - **RFQ 型は板が無いので、板を前提にした作りはそのまま使えない。** Variational は相手が 1 者で、断られることがあり、値段の幅は相手が決める。売買の API もまだ先行公開。
-- **手数料 0 の口座には遅延と回数の制限が付く。** Paradex の個人枠は 1 分 30 回で、画面から手で出す注文が前提。API で動かすとプロ口座の手数料になる。
+- **手数料 0 の口座には遅延と回数の制限が付く。** Paradex の個人枠は 1 分 30 回で、画面から手で出す注文が前提。API の注文は既定でプロの扱い (手数料あり) になる。API でも、対話用のトークン (`POST /v1/auth?token_usage=interactive`) で出せば個人の扱い (手数料 0、300 ms の遅延、同じ回数の制限) で、回数を超えるとプロの扱いに切り替わる (**2026-12-14 に直した**。前は「API で動かすとプロ口座の手数料になる」)。
 - **funding の間隔と式が場で違う。** Variational は銘柄ごとに 1〜8 時間、Extended の RFQ 銘柄は他所の率をなぞる。場をまたいで比べるときは時間あたりにそろえる ([[fundingの比較]])。
 - **配布前の出来高は当てにしない。** ポイント目当ての売買が混ざる。板の厚みや値幅は、自分で測ってから使う。
 - **新しいトークンは薄い。** DIME は 1 日 1 万ドル、GRVT・EDGE も 1 日 200 万ドル前後 (CoinGecko、12-10)。perp が他所にあるかも銘柄ごとに確かめる。
@@ -218,12 +218,15 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - Variational の配布の登録 (報道): https://www.coindesk.com/markets/2026/12/02/world-s-second-largest-perp-dex-opens-registrations-for-its-var-token-airdrop 、 https://panews.io/articles/01a23425-c707-71ab-a03e-ee21282650b5
 - Extended: https://docs.extended.exchange/xten/issuer-and-white-paper.md 、 https://docs.extended.exchange/xten/tokenomics.md 、 https://docs.extended.exchange/xten/airdrop-distribution.md 、 https://docs.extended.exchange/trading/overview.md 、 https://docs.extended.exchange/trading/trading-fees-and-rebates.md 、 https://docs.extended.exchange/earn/vault.md 、 https://docs.extended.exchange/trading/funding-payments.md
 - Extended の Arc への移行 (報道): https://cryptobriefing.com/extended-migrates-arc-usdc-cirbtc-collateral/
-- Paradex: https://docs.paradex.trade/trading/trading-fees 、 https://docs.paradex.trade/trading/trader-profiles 、 https://docs.paradex.trade/trading/rpi 、 https://docs.paradex.trade/trading/privacy 、 https://docs.paradex.trade/trading/dated-options/overview 、 https://docs.paradex.trade/vtfs/introduction.md 、 https://docs.paradex.trade/docs/getting-started/dime-utility
+- Extended の Arc への移行 (公式、2026-12-14 に足した): https://docs.extended.exchange/about-extended/migration-from-starknet-to-arc.md
+- Paradex: https://docs.paradex.trade/trading/trading-fees 、 https://docs.paradex.trade/trading/trader-profiles 、 https://docs.paradex.trade/trading/rpi 、 https://docs.paradex.trade/trading/privacy 、 https://docs.paradex.trade/trading/dated-options/overview 、 https://docs.paradex.trade/vtfs/introduction.md 、 https://docs.paradex.trade/docs/getting-started/dime-utility 、 https://docs.paradex.trade/risk/funding-mechanism (2026-12-14 に足した)
 - Paradex の TGE (発表文の転載): https://decrypt.co/359780/paradex-signals-upcoming-dime-token-generation-event
 - edgeX: https://pro.edgex.exchange/en-US/tokenomics 、 https://edgex-1.gitbook.io/edgeX-documentation/community/edge-usdedge-token-allocation-utility-rights-and-risk-disclosures.md 、 https://edgex-1.gitbook.io/edgeX-documentation/edgex-v2/v2-technical-architecture.md 、 https://edgex-1.gitbook.io/edgeX-documentation/estrategy.md 、 https://edgex-1.gitbook.io/edgeX-documentation/trading/trading-fees.md
 - edgeX の TGE と配布への批判 (報道): https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31 、 https://crypto.news/edgex-set-to-launch-edge-token-amid-transparency-concerns/ 、 https://www.kucoin.com/news/flash/edge-token-plummets-77-amid-suspected-market-manipulation
 - GRVT (報道): https://www.kucoin.com/news/flash/grvt-announces-tge-details-grvt-airdrop-claims-open-on-july-30 、 https://www.kucoin.com/news/flash/grvt-announces-grvt-token-distribution-plan-boosts-community-airdrop-to-28 、 https://cryptobriefing.com/grvt-tge-unlock-schedule-disappointment/ 、 https://www.theblock.co/post/407075/grvt-and-the-rise-of-composable-onchain-wealth
+- GRVT (公式ヘルプ、2026-12-14 に足した): https://help.grvt.io/en/articles/9588408-getting-started-with-grvt 、 https://help.grvt.io/en/articles/15885124-what-does-self-custody-of-funds-mean-on-grvt
 - Aster (発表文の転載): https://www.theblock.co/press-releases/aster-launches-hidden-orders-invisible-orders-visible-advantage-359178 、 https://cointelegraph.com/press-releases/aster-launches-shield-mode-a-protected-high-performance-trading-mode-for-on-chain-traders
+- Aster (公式文書、2026-12-14 に足した): https://docs.asterdexcorp.com/overview/roadmap.md 、 https://docs.asterdexcorp.com/usdaster-token/tokenomics.md 、 https://docs.asterdexcorp.com/trading/perpetuals/order-types/hidden-order-and-hidden-position.md 、 https://docs.asterdexcorp.com/trading/shield-mode/user-tutorial.md
 - trade.xyz: https://docs.trade.xyz/perpetuals 、 https://docs.trade.xyz/perpetuals/mechanics/fees 、 https://docs.trade.xyz/perpetuals/mechanics/funding
 - Pacifica: https://docs.pacifica.fi/ 、 https://docs.pacifica.fi/trading-on-pacifica/trading-fees.md 、 https://docs.pacifica.fi/programs/points-program.md
 - Nado: https://docs.nado.xyz/ 、 https://docs.nado.xyz/core/fees-and-rebates.md
@@ -232,7 +235,7 @@ CoinGecko の公開 API、日次 (00:00 UTC) の値。取得は 2026-12-10 22:02
 - 新しい DEX の集計 (二次情報、紹介料のリンクがあるサイト。12-10 の集計): https://dexwatch.com/new-dexes/
 - ポイントと配布の集計 (二次情報、11-10 の集計): https://fundingview.app/airdrops
 
-読めなかったもの: GRVT の公式文書 (docs.grvt.io は名前が引けず、GitBook は中身が返らなかった)、Aster の公式文書 (403)、Variational の損失の払い戻しのページ (404)、edgeX の手数料の表 (画面の描画が要る)、DefiLlama の出来高の API (有料)。
+読めなかったもの: GRVT の公式文書 (docs.grvt.io は名前が引けず、GitBook は中身が返らなかった。2026-12-14 に help.grvt.io で読めた)、Aster の公式文書 (403。2026-12-14 に docs.asterdexcorp.com で読めた)、Variational の損失の払い戻しのページ (404)、edgeX の手数料の表 (画面の描画が要る)、DefiLlama の出来高の API (有料)。
 
 ## 検証
 

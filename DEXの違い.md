@@ -17,7 +17,7 @@ Web 検索による調査です。【確認】= 検索で確かめた / 【推�
 - 【確認】Lighter: 毎分ランダムな時刻にサンプル、1 時間ごとに精算。倍率は暗号資産 ×1、RWA ×1/2、Pre-IPO ×1/100。上限は銘柄で違う ([Lighter docs](https://docs.lighter.xyz/trading/funding))
 - **→ 実測 (2026-12-10、90 日): 株・商品・Pre-IPO では HL との差が続く** (前半と後半の相関 +0.69)。ただし大半は年率数 %。検証のあと残ったのは CBRS の 1 組だけ (年率 8〜10%、小さい銘柄)。[[実測結果]] の 11
 - 【確認】標準口座は手数料 0。代わりに成行 300ms / 指値 200ms の遅延 ([fees](https://docs.lighter.xyz/trading/trading-fees))。※ 2026-12-10 の公式文書では、指値 (maker) は 0 ms、成行と取り消し・変更が 300 ms → [[Lighter]]
-- 【確認・二次情報】Aster は 8 時間、edgeX は ±0.05% で切る、Paradex は 2026-06 に毎秒再計算へ ([Bitsgap](https://bitsgap.com/blog/same-position-four-different-bills-how-funding-rates-differ-across-perp-dexs-in-2026))
+- 【確認】Aster は銘柄ごとに 1・2・4・8 時間 (BTC・ETH は 8 時間。取引中の 586 銘柄では 4 時間がいちばん多い。公式文書と公開 API `fundingInfo`、[[Aster]])。**2026-12-14 に直した** (前は二次情報で「Aster は 8 時間」)。【確認・二次情報】edgeX は ±0.05% で切る、Paradex は 2026-06 に毎秒再計算へ ([Bitsgap](https://bitsgap.com/blog/same-position-four-different-bills-how-funding-rates-differ-across-perp-dexs-in-2026))
 - **個人に取れるか:** 相性は良い。秒単位なら 300ms は問題にならず、片脚の手数料がゼロ
 - **→ 実測: 主要銘柄の水準は HL とほぼ同じ。** 差が出るとすれば上限・倍率が違う銘柄 (RWA、プレローンチ) だが未測定
 - **危険:** DEX 自体の事故 (Ostium は 2026-07 に約 1,800 万ドル流出との報道、未検証)、出金の遅れ
@@ -32,7 +32,7 @@ Web 検索による調査です。【確認】= 検索で確かめた / 【推�
 
 ## 4. 予測市場 (Polymarket、Hyperliquid の HIP-4) と先物
 
-- 【確認】Polymarket の成行手数料は `rate × p × (1−p)`、指値は 0。BTC の 5 分/15 分市場は遅延裁定を抑えるために手数料が入った ([docs](https://docs.polymarket.com/programs/fee-and-rebate-changes-november-2026.md))
+- 【確認】Polymarket の成行手数料は `rate × p × (1−p)`、指値は 0。BTC の 5 分/15 分市場は遅延裁定を抑えるために手数料が入った ([docs](https://docs.polymarket.com/trading/fees.md)。前のリンク `programs/fee-and-rebate-changes-november-2026.md` はこのページに転送されるので、2026-12-14 に差し替えた。いまの率は分野ごとに 0 / 0.01 / 0.05 で、BTC の 5 分/15 分は 0.05。手数料・決着・地域制限の詳しい話は [[Polymarket]])
 - 【確認】HL の HIP-4 (0/1 で決済) は 2026-05-02 稼働 ([Galaxy](https://www.galaxy.com/insights/research/hyperliquid-hip-4-prediction-markets-polymarket-kalshi-analysis))
 - 【確認】同じ事象の HIP-4 と Polymarket の価格を比べた資料は見つからなかった。未開拓かもしれない【推測】
 - **→ 実測 (2026-12-10、NBA 27 試合の試合前): 差は中央値 0.5 セントで手数料以下。無い。** 日本は Polymarket の地域制限一覧で「Close-Only on Frontend」の組 (HL の規約は未確認)。[[実測結果]] の 18
