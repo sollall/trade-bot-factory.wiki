@@ -26,6 +26,7 @@
 | 2026-11-05 | NU7 を有効化 (ブロック 3,543,405)。ブロックを 75 秒 → 25 秒、1 ブロックの報酬も 3 分の 1 にして発行の速さは同じ。手数料の 60% を取り置き、2031 年ごろ (ブロック 8,939,664〜) から報酬として戻す。Sprout の古い形の取引を止め、Sprout に残っていた約 12,224 ZEC は使えなくなった ([The Block](https://www.theblock.co/news/markets/2026-11-06-zcashs-nu7-goes-live-435807)、二次情報) | -1.2% | -5.5% |
 
 - **ブロックの速さの実測。** 直近 24 時間のブロックは 3,446 個で、1 ブロック平均 25.1 秒 (Blockchair、2026-12-12 10:10 UTC)。
+- **起動の高さと間隔の一次情報 (2026-12-15 検証で追加)。** Zcash のノード Zebra のソースで、メインネットの NU6.3 (Ironwood) は 3,428,143、NU7 は 3,543,405、NU7 からのブロック間隔の目標は 25 秒 (それまで 75 秒)。最初の半減は 1,046,400 (Canopy と同じ高さ)。[Zebra constants.rs](https://github.com/ZcashFoundation/zebra/blob/main/zebra-chain/src/parameters/constants.rs)、[network_upgrade.rs](https://github.com/ZcashFoundation/zebra/blob/main/zebra-chain/src/parameters/network_upgrade.rs)、確認日 2026-12-15。Blockchair の 2026-12-15 の 24 時間のブロックは 3,471 個 (平均 24.9 秒)。
 - **半減期。** NU7 で残りのブロック数を 3 倍にしたので、次の半減期は 3,543,405 + (4,406,400 − 3,543,405) × 3 = **ブロック 6,132,390**。いまの高さ 3,668,710 から 25 秒ごとに進むとすると **2028-11-24 ごろ** (自分で計算。同じ数字を出している二次情報もある)。
 - **供給。** 流通は約 1,709 万 ZEC (上限の約 81%)、時価総額は約 127 億ドル (CoinGecko、2026-12-12。二次情報)。報酬の 12% は保有者の投票で使い道を決める開発資金に入る (Blockworks、二次情報)。
 
@@ -35,7 +36,7 @@
 |---|---|---|---|
 | 2018-06-18 | 日本 (Coincheck) | XMR・DASH・REP と一緒に ZEC の扱いをやめた。金融庁の意向と報じられた | 二次情報 ([Cointelegraph](https://cointelegraph.com/news/hacked-crypto-exchange-coincheck-confirms-removal-of-four-anonymity-focused-altcoins)) |
 | 2019-09-30 | 韓国 (Upbit) | XMR・DASH などと一緒に ZEC を廃止。資金洗浄の対策 (FATF の基準) を理由に | 二次情報 ([Cointelegraph](https://cointelegraph.com/news/upbit-exchange-delists-privacy-coins-due-to-money-laundering-concerns)) |
-| 2024-01-05 | OKX | XMR・DASH などと一緒に ZEC の現物の組を廃止 (発表は 2023-12-29。この日の ZEC は -10.2%、BTC -1.2%) | 二次情報 ([The Block](https://www.theblock.co/news/markets/2023-12-29-okx-privacy-coins-delisting-269613)) |
+| 2024-01-05 | OKX | XMR・DASH などと一緒に ZEC の現物の組を廃止 (発表は 2023-12-29。発表の日 12-29 の ZEC は -10.2%、BTC -1.2%。廃止の日 2024-01-05 は -2.6%。2026-12-15 検証で日付を書き分けた) | 二次情報 ([The Block](https://www.theblock.co/news/markets/2023-12-29-okx-privacy-coins-delisting-269613)) |
 | 2026-01-12 | ドバイ (DIFC の DFSA) | 認可を受けた場での上場・売買の仲介・広告などを禁止。持つこと自体は違法ではない | 二次情報 ([The Defiant](https://thedefiant.io/news/regulation/dubai-bans-privacy-tokens-on-regulated-exchanges)) |
 | 2027-07-01 (予定) | EU | 新しい資金洗浄対策の規則 (AMLR) で、規制を受ける取引所が匿名性を高めた通貨を扱えなくなる。任意のシールドの ZEC が入るかは、細かい基準がまだ決まっていない | 二次情報 ([Cointelegraph](https://cointelegraph.com/features/what-dubai-s-ban-on-monero-and-zcash-signals-for-regulated-crypto)) |
 
@@ -161,4 +162,8 @@ Binance 現物 ZECUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 ## 検証
 
-未検証
+2026-12-15: 別の目で確認。書いた担当とは別のスクリプト (`scripts/coin_verify_2026_12_15.py`、2026-12-15 10:39 UTC ごろ取得) と公開 API で測り直した。
+- 合っていた: 直近 365 日のボラ約 131%・相関 0.48・ベータ 1.30、365 日の高値 1,698 (2026-09-26)・安値 184.57 (2026-02-06)・騰落 +59.1% (2025-12-11〜2026-12-11)、月足の表 (2025-09〜2026-12)、大きく動いた日 (08-21・04-07・06-04・06-05・02-05・2025-10-10・12-03・12-04・08-25・11-05) の騰落率と日中の値、OKX の発表の日 2023-12-29 の −10.2%、Hyperliquid funding 90 日 年率約 10.9%・0.00125% ちょうどの時間 82%、Binance 90 日 約 6.0%、Binance の上下限 ±2%、Hyperliquid の szDecimals 2・最大 10 倍、CoinGecko の流通 約 1,710 万・上限 2,100 万、NU6.3・NU7 の起動の高さと 25 秒・半減期の計算 (ブロック 6,132,390、2028-11-24 ごろ。2026-12-15 の高さ 3,679,166 から計算しても同じ日)、Bybit の現物に ZECUSDT が無いこと・OKX の現物 ZEC-USDT があること、国内 5 社・Upbit・Bithumb に ZEC が無いこと。
+- 直した: OKX の廃止の行で「この日の −10.2%」がどの日か分かりにくかったので、発表の日 (2023-12-29、−10.2%) と廃止の日 (2024-01-05、−2.6%) を書き分けた。NU6.3・NU7 の高さと半減の高さに一次情報 (Zebra のソース) を足した。
+- 確かめていない: シールドの割合とプールの内訳 (Blockworks の報告書)、Orchard の不具合の中身、ZCSH の流入、各国の上場廃止・規制の経緯 (記事を開き直していない)。板・出来高の表 (1 回の取得)。
+

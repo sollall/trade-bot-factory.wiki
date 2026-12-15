@@ -19,7 +19,7 @@
 | 2025-10 末〜いま | 2.5% | nearcore 2.9.0 (プロトコル 81)。検証役の 80% が新しい版に上げた時点で切り替わる仕組み。事前の投票は賛成が全体の約 45% で、3 分の 2 に届かなかったが、運営側が更新に入れた | [Near One](https://blog.nearone.org/announcement/2025/10/21/enhancing-near-tokenomics.html)、[The Defiant](https://thedefiant.io/news/blockchains/near-protocol-halving-upgrade-community-vote) (二次情報) |
 | 2026-11-02 に投票が成立 | 1.6% へ (24 か月かけて) | House of Stake の提案 HSP-029。賛成 99.96% | [The Block 2026-11-03](https://www.theblock.co/news/defi/2026-11-03-near-governance-approves-token-issuance-432378) (二次情報) |
 
-- **いまのチェーンの設定** (NEAR の RPC `EXPERIMENTAL_protocol_config`、2026-12-12 10:13 UTC): プロトコルのバージョン 88、`max_inflation_rate` = 1/40 (= 2.5%)。1.6% への引き下げはまだチェーンに入っていない。いつ入るかは未確認 (1 件の報道は「承認から約 1 四半期後」としている)。
+- **いまのチェーンの設定** (NEAR の RPC `EXPERIMENTAL_protocol_config`、2026-12-12 10:13 UTC): プロトコルのバージョン 88、`max_inflation_rate` = 1/40 (= 2.5%)。1.6% への引き下げはまだチェーンに入っていない。2026-12-15 11:00 UTC ごろに同じ RPC で取り直すと、プロトコルのバージョンは 89 に上がっていたが、`max_inflation_rate` は 1/40 のまま (確認日 2026-12-15)。いつ入るかは未確認 (1 件の報道は「承認から約 1 四半期後」としている)。
 - 流通は約 13.14 億 NEAR、時価総額は約 33 億ドル (CoinGecko、2026-12-12。二次情報)。
 - **NEAR Intents (チェーン抽象化)。** 利用者が「何をしたいか」を出し、解く側 (ソルバー) が別のチェーンをまたいで交換を組む仕組み。DefiLlama では「ブリッジ」に分類され、出来高は 24 時間で約 1.0 億ドル、直近 7 日 14.4 億、直近 30 日 52.4 億、累計 426.8 億ドル (2026-12-12 10:13 UTC)。
   - 2026-10-01 に NEAR Intents の入出金の仕組みの不具合で約 380 万ドルが抜かれ、交換が止まった。運営は全額を返すとした (二次情報。[The Coin Republic](https://www.thecoinrepublic.com/2026/10/01/near-protocol-price-drops-as-3-8m-near-intents-hack-halts-swaps/))。
@@ -134,4 +134,8 @@ Binance 現物 NEARUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-
 
 ## 検証
 
-未検証
+2026-12-15: 別の目で確認。書いた担当とは別のスクリプト (`scripts/coin_verify_2026_12_15.py`、2026-12-15 10:39 UTC ごろ取得) と公開 API で測り直した。
+- 合っていた: 直近 365 日のボラ (約 105%、普通の騰落率で計算)・BTC との相関 0.50・ベータ 1.09、365 日の高値 6.00 (2026-10-12)・安値 0.841 (2026-02-06)・期間の騰落 +53.4% (2025-12-11〜2026-12-11)、表の大きく動いた日の騰落率 (02-25・09-17・09-18・06-04・10-01・2025-10-10・12-03・12-04、日中の値も)、Hyperliquid funding の 90 日 年率約 10.5%・0.00125% ちょうどの時間 69%、Binance 90 日 約 6.3%、Binance の上下限 ±2% (`fundingInfo`)、Binance 先物の刻み 0.001・数量 1・最小 5 USDT、Hyperliquid の szDecimals 1・最大 10 倍、CoinGecko の流通 約 13.14 億、NEAR Intents の 30 日の出来高 (DefiLlama 約 51 億ドル、取得時刻の差の範囲)、国内 5 社に円の組が無いこと、RPC の `max_inflation_rate` = 1/40。
+- 直した: RPC のプロトコルのバージョンが 88 → 89 に上がっていたので追記した (インフレ率は変わらず)。
+- 確かめていない: インフレ率の経緯 (Near One・The Block の記事)、NEAR Intents の事故、AI の話、ETF。いずれも記事を開き直していない。12-12 の板・出来高の表 (1 回の取得なので取り直しても比べられない)。
+

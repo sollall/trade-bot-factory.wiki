@@ -12,7 +12,7 @@
 
 - **ガバナンス。** ArbitrumDAO の投票に使う。DAO は Arbitrum One と Nova のチェーンの更新や、運営資金の使い道を決める。
 - **供給。** 最初の発行量は 100 億 ARB。配分は DAO の運営資金 35.28%、チーム・協力者・顧問 26.94%、投資家 17.53%、利用者への配布 11.62%、Arbitrum Foundation 7.5%、DAO への配布 1.13%。[Arbitrum Foundation Docs](https://docs.arbitrum.foundation/airdrop-eligibility-distribution)
-  - チェーン上の `totalSupply` は約 99.99999 億 ARB (実測)。追加発行は無い。年 2% までの追加発行の仕組みがあるという報道があるが、一次情報では確かめていない (未確認)。
+  - チェーン上の `totalSupply` は約 99.99999 億 ARB (実測)。これまで追加発行は無い。ただし公式文書の「Token properties at launch」に「Inflation: Max 2% per year」とあり、年 2% までの追加発行の仕組みはある (使うかは DAO が決める。使われたことがあるかは未確認)。[Arbitrum Foundation Docs](https://docs.arbitrum.foundation/airdrop-eligibility-distribution) (2026-12-15 検証で訂正。前は「報道はあるが一次情報で未確認」と書いていた)
   - CoinGecko の値は、流通 約 70.0 億、時価総額 約 6.9 億ドル (二次情報)。
 - **解除の予定。** チームと投資家の分 (合わせて 44.47 億) は 4 年のロック。最初の 1 年 (2023-03-16 から) は解除なし、そのあと毎月解除 ([公式文書](https://docs.arbitrum.foundation/airdrop-eligibility-distribution))。公式文書は 1 回の量と終わりの日を書いていない。
   - 報道と DefiLlama では、毎月 15〜16 日ごろに約 9,265 万 ARB、最後は 2027-03 ([DefiLlama](https://defillama.com/unlocks/arbitrum)、二次情報)。この量は「1 年後に 4 分の 1、残りを 36 か月で割る」とした計算 (44.47 億 × 3/4 ÷ 36 ≒ 9,265 万) と合う。
@@ -126,4 +126,7 @@ Binance 現物 ARBUSDT の日足終値 (UTC 0 時区切り、2025-12-11〜2026-1
 
 ## 検証
 
-未検証
+2026-12-15: 別の目で確認。書いた担当とは別のスクリプト (`scripts/coin_verify_2026_12_15.py`、2026-12-15 10:39 UTC ごろ取得) と公開 API・公式文書で取り直した。
+- 合っていた: 直近 365 日 (2025-12-11〜2026-12-11) の高値 0.2555 (2026-09-23)・安値 0.0705 (2026-06-25)・期間の騰落 −54.1%・5% 超の日 72 日・10% 超 19 日、大きく動いた日の騰落率 (08-31・09-05・09-18・02-05・12-04・11-14・09-24)。BTC との相関 0.56・ベータ 1.13 (直近 365 日)。Hyperliquid の funding (90 日 年率 +4.9%・マイナス 24%・金利分ちょうど 56%、30 日 −1.9%・44%)、Binance の 90 日 (−0.6%・マイナス 51%) と 8 時間ごと・上下限 ±2% (`fundingInfo`)。Hyperliquid の最大 10 倍。Arbitrum One 上の `totalSupply` 約 99.99999 億。CoinGecko の流通 約 70.0 億・時価総額 約 6.8 億ドル。公式文書の配分 6 項目と「1 年のロックのあと 3 年かけて毎月」。上場先 (Binance 現物・先物、Bybit、OKX、Hyperliquid)。どれも時点差の範囲。
+- 直した: 「年 2% までの追加発行は未確認」→ 公式文書に「Max 2% per year」とあるので、仕組みはあると訂正 (出典は本文)。
+- 未確認のまま: 毎月の解除の量 9,265 万と最後の月 (二次情報と計算だけ)、Timeboost から PGA への切り替えの日、DAO の財務・収入の数字 (報道)。板の厚み・24h の出来高は 1 回の取得なので測り直していない。最高値は 2.425 USDT (2024-01-11、Binance 日足の高値)・今は約 −96% (本文に書いていない。参考)。
