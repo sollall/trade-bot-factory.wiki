@@ -34,6 +34,7 @@
 | Variational | 無期限先物 DEX (RFQ、相手は OLP 1 者) | [[Variational]] | 2026-12-16 | 2026-12-16 |
 | Bithumb | 韓国の取引所 (現物だけ) | [[Bithumb]] | 2026-12-16 | 2026-12-16 |
 | Curve (Ethereum ほか) | 現物 DEX (AMM、StableSwap・CryptoSwap) と crvUSD | [[Curve]] | 2026-12-16 | 2026-12-16 |
+| Bitstamp | 海外の取引所 (現物、EU 向けの先物、Robinhood 傘下) | [[Bitstamp]] | 2026-12-16 | 2026-12-16 |
 
 ## 比べるページ
 
