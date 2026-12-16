@@ -76,6 +76,7 @@
 - [[Coincheck]]
 - [[KuCoin]]
 - [[MEXC]]
+- [[Deribit]]
 - [[手数料の比較]]
 - [[fundingの比較]]
 - [[新興DEXとTGE]]
