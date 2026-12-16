@@ -84,6 +84,7 @@
 - [[Bithumb]]
 - [[Curve]]
 - [[Bitstamp]]
+- [[HTX]]
 - [[手数料の比較]]
 - [[fundingの比較]]
 - [[新興DEXとTGE]]
