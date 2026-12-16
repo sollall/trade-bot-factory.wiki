@@ -77,6 +77,8 @@
 - [[KuCoin]]
 - [[MEXC]]
 - [[Deribit]]
+- [[edgeX]]
+- [[Variational]]
 - [[手数料の比較]]
 - [[fundingの比較]]
 - [[新興DEXとTGE]]
